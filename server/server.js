@@ -6,6 +6,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const checklist = require('./routes/checklist');
+const guides = require('./routes/guides');
 
 const app = express();
 
@@ -20,6 +21,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/checklist', checklist.publicRouter);
 app.use('/api/admin/checklist', checklist.adminRouter);
+app.use('/api/guides', guides.publicRouter);
+app.use('/api/admin/guides', guides.adminRouter);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Not found' });

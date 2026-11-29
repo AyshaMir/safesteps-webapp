@@ -1022,3 +1022,299 @@ button.home-card {
   color: var(--text);
   border: 0;
 }
+
+/* Learn (P2) */
+.learn__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.learn__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.learn-card {
+  gap: 14px;
+}
+.learn-card__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-field);
+  color: var(--text);
+}
+.learn-card__icon--medical {
+  background: var(--teal-tint);
+  color: var(--teal);
+}
+.learn-card__icon--natural {
+  background: var(--warm-tint);
+  color: var(--warning);
+}
+.learn-card__text {
+  flex: 1;
+  min-width: 0;
+}
+.learn-card__chevron {
+  flex-shrink: 0;
+  color: var(--line-strong);
+}
+
+/* Guide page (P2) */
+.guide {
+  display: flex;
+  flex-direction: column;
+}
+.guide__back {
+  align-self: flex-start;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 4px 0;
+}
+.guide__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.guide__disclaimer {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.guide__note {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--r-field);
+  background: var(--teal-tint);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.guide__start {
+  margin-top: 16px;
+}
+.guide-jump {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 20px calc(-1 * var(--gutter)) 0;
+  padding: 10px var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.guide-jump::-webkit-scrollbar {
+  display: none;
+}
+.guide-jump__chip {
+  flex: none;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.guide-jump__chip.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.guide-section {
+  scroll-margin-top: 64px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-list__item {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.guide-list:not(.guide-list--dont) .guide-list__item::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.guide-list--dont .guide-list__item {
+  padding: 10px 12px;
+  border-radius: var(--r-field);
+  background: var(--warning-bg);
+  align-items: flex-start;
+}
+.guide-sources {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-sources__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-sources__list a {
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* Admin: Guides (P2) */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.admin-toolbar__search {
+  flex: 1;
+  min-width: 180px;
+}
+.admin-toolbar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.admin-row__sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.text-btn--danger {
+  color: var(--call-red);
+}
+
+/* Admin: Guide editor (P2) */
+.editor__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
+}
+.editor__group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.editor__group > .h2 {
+  padding: 0;
+}
+.editor__textarea {
+  resize: vertical;
+  font: inherit;
+  line-height: 1.5;
+}
+.field__hint--warn {
+  color: var(--warning);
+}
+.editor__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.editor__source .field {
+  flex: 1;
+  min-width: 160px;
+}
+.editor__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Admin: one emergency step */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
+  background: var(--bg);
+}
+.step-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.step-card__num {
+  font-weight: 800;
+  font-size: 14px;
+}
+.step-card__move {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.step-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.step-card__type {
+  width: 150px;
+}
+.step-card__text {
+  flex: 1;
+  min-width: 180px;
+}
+.step-card__jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.step-card__jumps .field {
+  flex: 1;
+  min-width: 150px;
+}

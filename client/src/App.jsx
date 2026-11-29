@@ -9,6 +9,10 @@ import SignupPage from './features/auth/SignupPage';
 import ProfilePage from './features/auth/ProfilePage';
 import AdminLayout from './features/admin/AdminLayout';
 import AdminChecklistPage from './features/admin/checklist/AdminChecklistPage';
+import LearnPage from './features/learn/LearnPage';
+import GuidePage from './features/learn/GuidePage';
+import AdminGuidesPage from './features/admin/guides/AdminGuidesPage';
+import GuideEditorPage from './features/admin/guides/GuideEditorPage';
 
 // Routes from PLAN.md §5. Placeholders mark screens other people are building.
 export default function App() {
@@ -22,8 +26,8 @@ export default function App() {
           <Route path="/prepare/*" element={<PlaceholderPage title="Prepare" owner="Ayesha" />} />
 
           {/* Person 2 */}
-          <Route path="/learn" element={<PlaceholderPage title="Learn" owner="Hafsa" />} />
-          <Route path="/guides/:slug" element={<PlaceholderPage title="Guide" owner="Hafsa" />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/guides/:slug" element={<GuidePage />} />
 
           {/* Person 3 */}
           <Route path="/login" element={<LoginPage />} />
@@ -33,15 +37,9 @@ export default function App() {
           </Route>
 
           <Route path="/admin" element={<AdminRoute />}>
-            <Route
-              index
-              element={
-                <AdminLayout>
-                  <h1 className="h1">Guides</h1>
-                  <p className="muted">Coming soon (Hafsa is building this screen).</p>
-                </AdminLayout>
-              }
-            />
+            <Route index element={<AdminGuidesPage />} />
+            <Route path="guides/new" element={<GuideEditorPage />} />
+            <Route path="guides/:id/edit" element={<GuideEditorPage />} />
             <Route path="checklist" element={<AdminChecklistPage />} />
             <Route path="*" element={<AdminLayout><p className="muted">Coming soon.</p></AdminLayout>} />
           </Route>
