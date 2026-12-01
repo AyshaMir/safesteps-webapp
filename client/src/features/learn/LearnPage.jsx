@@ -3,17 +3,27 @@ import { Link } from 'react-router-dom';
 import Layout from '../../components/Layout';
 import LoadingPage from '../../components/LoadingPage';
 import WarningBox from '../../components/WarningBox';
-import { ChevronRightIcon, HeartPulseIcon, ShieldCheckIcon } from '../../components/icons';
+
+import {
+  ChevronRightIcon,
+  HeartPulseIcon,
+  ShieldCheckIcon,
+} from '../../components/icons';
+
 import {
   BleedingArt,
   BurnArt,
   ChokingArt,
-  EarthquakeArt,
   FaintingArt,
-  FireArt,
-  HeatwaveArt,
-  HeavyRainfallArt,
 } from '../../components/guideArt';
+
+import {
+  HouseLine,
+  Fire,
+  CloudRain,
+  Sun,
+} from '@phosphor-icons/react';
+
 import { getGuides } from './guidesApi';
 
 // One illustration per emergency, keyed by the guide's `icon` field. Medical
@@ -21,10 +31,10 @@ import { getGuides } from './guidesApi';
 // in the Learn palette. New guides fall back to their category icon until they
 // get an entry here.
 const GUIDE_ICONS = {
-  earthquake: EarthquakeArt,
-  fire: FireArt,
-  'heavy-rainfall': HeavyRainfallArt,
-  heatwave: HeatwaveArt,
+  earthquake: HouseLine,
+  fire: Fire,
+  'heavy-rainfall': CloudRain,
+  heatwave: Sun,
   'severe-bleeding': BleedingArt,
   burns: BurnArt,
   choking: ChokingArt,
@@ -101,7 +111,11 @@ function GuideSection({ title, category, guides }) {
           return (
             <Link key={guide.slug} to={`/guides/${guide.slug}`} className="prepare-card learn-card">
               <span className={`learn-card__icon learn-card__icon--${category}`}>
-                <Icon size={30} />
+                {category === 'medical' ? (
+                  <Icon size={40} />
+                ) : (
+                  <Icon size={32} weight="duotone" />
+                )}
               </span>
               <span className="learn-card__text">
                 <span className="card__title">{guide.title}</span>
