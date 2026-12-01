@@ -7,6 +7,7 @@ const BASE_URL =
   import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const TOKEN_KEY = 'safesteps.token';
+const API_TIMEOUT_MS = 5000;
 
 export class ApiError extends Error {
   constructor(status, message, fields = {}) {
@@ -23,6 +24,11 @@ export const tokenStore = {
 };
 
 let onUnauthorized = () => {};
+let onUnavailable = () => {};
+
+export function setUnavailableHandler(fn) {
+  onUnavailable = fn;
+}
 
 export function setUnauthorizedHandler(fn) {
   onUnauthorized = fn;
@@ -96,8 +102,8 @@ function updateCachedPrepare(userId, path, data) {
 
       updated.score = items.length
         ? Math.round(
-            (checked.length / items.length) * 100
-          )
+          (checked.length / items.length) * 100
+        )
         : 0;
     } else {
       updated.score = null;
@@ -136,7 +142,10 @@ export async function api(
 
     return readPrepareCache(userId, cacheType);
   }
-
+  // Avoid session verification requests while offline
+  if (!navigator.onLine && path === '/auth/me') {
+    throw new ApiError(0, 'Internet connection unavailable.');
+  }
   // Block write operations while offline
   if (!navigator.onLine && !isRead) {
     throw new ApiError(
@@ -163,6 +172,9 @@ export async function api(
     res = await fetch(BASE_URL + path, {
       method: requestMethod,
       cache: 'no-store',
+      ...(isRead && {
+        signal: AbortSignal.timeout(API_TIMEOUT_MS),
+      }),
       headers: {
         ...(body !== undefined && {
           'Content-Type': 'application/json',
@@ -177,6 +189,10 @@ export async function api(
           : JSON.stringify(body),
     });
   } catch {
+    if (token && tokenStore.get() === token) {
+      onUnavailable();
+    }
+
     const cached = getCachedResponse();
 
     if (cached) return cached.data;
@@ -200,6 +216,22 @@ export async function api(
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
+    // Use cached data when the backend is unavailable
+    if ([502, 503, 504].includes(res.status)) {
+      if (token && tokenStore.get() === token) {
+        onUnavailable();
+      }
+
+      const cached = getCachedResponse();
+
+      if (cached) return cached.data;
+
+      throw new ApiError(
+        0,
+        'Server temporarily unavailable.'
+      );
+    }
+
     if (res.status === 401 && token) {
       onUnauthorized();
     }

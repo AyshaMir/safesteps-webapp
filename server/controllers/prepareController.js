@@ -9,7 +9,7 @@ async function getOrCreatePrep(userId) {
     { $setOnInsert: { user: userId } },
     {
       upsert: true,
-      new: true,
+      returnDocument: 'after',
       setDefaultsOnInsert: true,
     }
   );

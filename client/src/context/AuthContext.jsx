@@ -8,6 +8,7 @@ import {
 import {
   api,
   setUnauthorizedHandler,
+  setUnavailableHandler,
   tokenStore,
 } from '../api/api';
 
@@ -88,7 +89,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     setUnauthorizedHandler(endSession);
 
-    return () => setUnauthorizedHandler(() => {});
+    return () => setUnauthorizedHandler(() => { });
   }, [endSession]);
 
   // Verify saved sessions and revalidate after reconnecting
@@ -135,16 +136,48 @@ export function AuthProvider({ children }) {
       }
     }
 
+    function handleOffline() {
+      requestId++;
+
+      const cachedUser = readCachedUser(token);
+
+      if (cachedUser) {
+        setUser(cachedUser);
+        setOfflineSession(true);
+      } else {
+        setUser(null);
+        setOfflineSession(false);
+      }
+
+      setReady(true);
+    }
+
     verifySession();
 
     window.addEventListener('online', verifySession);
+    window.addEventListener('offline', handleOffline);
+    setUnavailableHandler(handleOffline);
 
     return () => {
       cancelled = true;
       window.removeEventListener('online', verifySession);
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('offline', handleOffline);
+      setUnavailableHandler(() => { });
     };
   }, [token, endSession]);
+  // Retry session verification while the backend is unavailable
+  useEffect(() => {
+    if (!token || !offlineSession) return;
 
+    const interval = setInterval(() => {
+      if (navigator.onLine) {
+        window.dispatchEvent(new Event('online'));
+      }
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, [token, offlineSession]);
   const startSession = useCallback((data) => {
     clearPrepareCache();
     clearCachedUser();
