@@ -13,6 +13,12 @@ import EmergencyPlan from './features/prepare/EmergencyPlan'
 import KitChecklist from './features/prepare/KitChecklist'
 import EmergencyContacts from './features/prepare/EmergencyContacts'
 
+// Person 2
+import LearnPage from './features/learn/LearnPage'
+import GuidePage from './features/learn/GuidePage'
+import AdminGuidesPage from './features/admin/guides/AdminGuidesPage'
+import GuideEditorPage from './features/admin/guides/GuideEditorPage'
+
 // Person 3
 import LoginPage from './features/auth/LoginPage'
 import SignupPage from './features/auth/SignupPage'
@@ -99,16 +105,12 @@ function AppRoutes() {
 
       <Route
         path="/learn"
-        element={
-          <PlaceholderPage title="Learn" owner="Hafsa" />
-        }
+        element={<LearnPage />}
       />
 
       <Route
         path="/guides/:slug"
-        element={
-          <PlaceholderPage title="Guide" owner="Hafsa" />
-        }
+        element={<GuidePage />}
       />
 
       {/* Person 3 — Authentication */}
@@ -124,14 +126,20 @@ function AppRoutes() {
       {/* Admin access */}
 
       <Route path="/admin" element={<AdminRoute />}>
+
         <Route
           index
-          element={
-            <AdminLayout>
-              <h1>Guides</h1>
-              <p>Coming soon.</p>
-            </AdminLayout>
-          }
+          element={<AdminGuidesPage />}
+        />
+
+        <Route
+          path="guides/new"
+          element={<GuideEditorPage />}
+        />
+
+        <Route
+          path="guides/:id/edit"
+          element={<GuideEditorPage />}
         />
 
         <Route
@@ -147,6 +155,7 @@ function AppRoutes() {
             </AdminLayout>
           }
         />
+
       </Route>
 
       {/* Unknown routes */}

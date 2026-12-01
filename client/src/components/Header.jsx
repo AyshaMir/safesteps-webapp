@@ -1,9 +1,11 @@
 import { UserCircle } from '@phosphor-icons/react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 
 function Header() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const isGuidePage = pathname.startsWith('/guides/')
   const { user, ready } = useAuth()
 
   return (
@@ -12,7 +14,14 @@ function Header() {
 
       <nav className="desktop-nav">
         <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/learn">Learn</NavLink>
+        <NavLink
+          to="/learn"
+          className={({ isActive }) =>
+            isActive || isGuidePage ? 'active' : ''
+          }
+        >
+          Learn
+        </NavLink>
         <NavLink to="/prepare">Prepare</NavLink>
       </nav>
 

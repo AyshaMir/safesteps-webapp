@@ -1,61 +1,73 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Call1122Bar from '../../components/Call1122Bar'
 import { ArrowLeft } from '@phosphor-icons/react'
-
-const mockFlows = {
-  choking: [
-    {
-      type: 'question',
-      text: 'Can they cough or talk?',
-      yes: 1,
-      no: 2,
-    },
-    {
-      type: 'instruction',
-      text: 'Encourage them to keep coughing.',
-    },
-    {
-      type: 'instruction',
-      text: 'Call for help and begin first-aid steps.',
-    },
-  ],
-
-  earthquake: [
-    {
-      type: 'instruction',
-      text: 'Drop, cover and hold on.',
-    },
-    {
-      type: 'instruction',
-      text: 'Stay away from windows.',
-    },
-  ],
-}
+import { getGuide } from '../learn/guidesApi'
 
 function EmergencySteps() {
   const { slug } = useParams()
+
+  return <EmergencyFlow key={slug} slug={slug} />
+}
+
+function EmergencyFlow({ slug }) {
   const navigate = useNavigate()
 
-  const steps = useMemo(
-    () =>
-      mockFlows[slug] || [
-        {
-          type: 'instruction',
-          text: 'Emergency guidance will be added here.',
-        },
-      ],
-    [slug],
-  )
+  const [steps, setSteps] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [retry, setRetry] = useState(0)
 
   const [currentStep, setCurrentStep] = useState(0)
   const [history, setHistory] = useState([])
 
-  const step = steps[currentStep]
+  useEffect(() => {
+    let cancelled = false
+
+    getGuide(slug)
+      .then((data) => {
+        if (cancelled) return
+
+        const guideSteps = data.guide?.emergencySteps
+
+        if (!Array.isArray(guideSteps) || !guideSteps.length) {
+          setError(true)
+          return
+        }
+
+        setSteps(guideSteps)
+        setError(false)
+      })
+      .catch(() => {
+        if (!cancelled) setError(true)
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [slug, retry])
+
+  function handleRetry() {
+    setLoading(true)
+    setError(false)
+    setRetry((previous) => previous + 1)
+  }
 
   function goToStep(nextStep) {
-    if (nextStep === null || nextStep === undefined || nextStep >= steps.length) {
+    if (nextStep === null) {
       navigate(`/emergency/${slug}/done`)
+      return
+    }
+
+    if (
+      !Number.isInteger(nextStep) ||
+      nextStep < 0 ||
+      nextStep >= steps.length
+    ) {
+      setError(true)
       return
     }
 
@@ -86,57 +98,92 @@ function EmergencySteps() {
     setCurrentStep(previousStep)
   }
 
+  const step = steps[currentStep]
+
   return (
     <div className="panic-page emergency-step-page">
       <header className="panic-header">
         <button
           className="back-button"
           type="button"
+          aria-label="Go back"
           onClick={handleBack}
         >
-        <ArrowLeft size={26} weight="bold" />
+          <ArrowLeft size={26} weight="bold" />
         </button>
 
-        <div className="progress-dots">
-          {steps.map((_, index) => (
-            <span
-              key={index}
-              className={index === currentStep ? 'active' : ''}
-            />
-          ))}
-        </div>
+        {!loading && !error && (
+          <div className="progress-dots">
+            {steps.map((_, index) => (
+              <span
+                key={index}
+                className={
+                  index === currentStep ? 'active' : ''
+                }
+              />
+            ))}
+          </div>
+        )}
       </header>
 
       <main className="step-content">
-        <div className="step-image-placeholder">
-          Illustration
-        </div>
+        {loading ? (
+          <p role="status">Loading emergency guidance...</p>
+        ) : error || !step ? (
+          <>
+            <h1>Emergency guidance unavailable</h1>
 
-        <h1>{step.text}</h1>
+            <p>
+              If you need urgent help, call 1122.
+            </p>
 
-        {step.type === 'question' ? (
-          <div className="step-actions question-actions">
-            <button
-              className="step-button primary"
-              onClick={() => goToStep(step.yes)}
-            >
-              YES
-            </button>
+            <div className="step-actions">
+              <button
+                className="step-button primary"
+                onClick={handleRetry}
+              >
+                RETRY
+              </button>
 
-            <button
-              className="step-button secondary"
-              onClick={() => goToStep(step.no)}
-            >
-              NO
-            </button>
-          </div>
+              <button
+                className="step-button secondary"
+                onClick={() => navigate('/emergency')}
+              >
+                BACK
+              </button>
+            </div>
+          </>
         ) : (
-          <button
-            className="step-button primary"
-            onClick={handleNext}
-          >
-            NEXT
-          </button>
+          <>
+            <h1>{step.text}</h1>
+
+            {step.type === 'question' ? (
+              <div className="step-actions question-actions">
+                <button
+                  className="step-button primary"
+                  onClick={() => goToStep(step.yes)}
+                >
+                  YES
+                </button>
+
+                <button
+                  className="step-button secondary"
+                  onClick={() => goToStep(step.no)}
+                >
+                  NO
+                </button>
+              </div>
+            ) : (
+              <div className="step-actions">
+                <button
+                  className="step-button primary"
+                  onClick={handleNext}
+                >
+                  NEXT
+                </button>
+              </div>
+            )}
+          </>
         )}
       </main>
 

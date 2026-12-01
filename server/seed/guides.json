@@ -1,0 +1,586 @@
+[
+  {
+    "title": "Earthquake",
+    "slug": "earthquake",
+    "category": "natural",
+    "pickerLabel": "Earthquake",
+    "summary": "Drop, cover and hold on when the ground shakes, then get out safely.",
+    "icon": "earthquake",
+    "published": true,
+    "sections": [
+      {
+        "key": "before",
+        "title": "Before",
+        "items": [
+          "Pick a safe spot in every room: under a sturdy table or desk, or against an inside wall away from windows, shelves and tall furniture.",
+          "Practice Drop, Cover and Hold On with everyone at home, so it becomes automatic.",
+          "Fix heavy furniture, shelves, TVs and mirrors to the wall. Keep heavy items on low shelves.",
+          "Keep an emergency kit where you can reach it: water, food, torch, first-aid items, power bank, medicines and copies of key documents. Plan for at least 3 days.",
+          "Agree on a family meeting place and one contact person outside your area.",
+          "Ask your building management whether the building has been checked for earthquake safety."
+        ]
+      },
+      {
+        "key": "during",
+        "title": "During",
+        "items": [
+          "Indoors: Drop to your hands and knees, Cover your head and neck, and Hold On to something sturdy. Move no more than a few steps.",
+          "If there is no table, crouch against an inside wall and cover your head and neck with your arms.",
+          "In bed: stay there, face down, and protect your head with a pillow.",
+          "Outdoors: move away from buildings, trees, streetlights and power lines, then Drop, Cover and Hold On.",
+          "Keep still until the shaking stops. Most injuries happen when people run or move around while the ground is moving."
+        ]
+      },
+      {
+        "key": "after",
+        "title": "After",
+        "items": [
+          "Expect aftershocks. Each time you feel one, Drop, Cover and Hold On again.",
+          "Check yourself and others for injuries and give first aid. Call 1122 for serious injuries.",
+          "Leave damaged buildings by the stairs and do not go back inside.",
+          "Watch for fires and gas leaks. If you smell gas, leave at once.",
+          "If you are near the coast and the shaking was strong or long, move to higher ground straight away in case of a tsunami.",
+          "Send a message to tell family you are safe, and keep phone lines free for emergencies."
+        ]
+      },
+      {
+        "key": "doNot",
+        "title": "Don't",
+        "items": [
+          "Do not run outside while the ground is shaking.",
+          "Do not stand in a doorway. Doorways are no stronger than the rest of the building.",
+          "Do not stand near windows, glass, heavy furniture or hanging objects.",
+          "Do not use lifts after an earthquake.",
+          "Do not light matches or flip switches if you smell gas.",
+          "Do not re-enter a damaged building."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Drop to the ground now." },
+      { "type": "instruction", "text": "Cover your head and neck." },
+      { "type": "instruction", "text": "Sturdy table nearby? Get under it." },
+      { "type": "instruction", "text": "Hold on until shaking stops." },
+      { "type": "instruction", "text": "Outside? Stay away from buildings." },
+      { "type": "question", "text": "Has the shaking stopped?", "yes": 6, "no": 3 },
+      { "type": "instruction", "text": "Check yourself and others for injuries." },
+      { "type": "instruction", "text": "Leave damaged buildings by the stairs." },
+      { "type": "instruction", "text": "Expect aftershocks. Drop, cover, hold on." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Earthquake Preparedness Checklist", "url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/earthquake/EN_Earthquake-Preparedness-Checklist.pdf" },
+      { "label": "Canadian Red Cross — Earthquake ready", "url": "https://redcross.ca/how-we-help/emergencies-and-disasters-in-canada/earthquake-ready" }
+    ]
+  },
+  {
+    "title": "Fire",
+    "slug": "fire",
+    "category": "natural",
+    "pickerLabel": "Fire",
+    "summary": "Get out fast, stay low under smoke, and never go back inside.",
+    "icon": "fire",
+    "published": true,
+    "sections": [
+      {
+        "key": "before",
+        "title": "Before",
+        "items": [
+          "Fit smoke alarms and test them every month. A fire can become life-threatening in about two minutes, and the alarm is your early warning.",
+          "Plan two ways out of every room, and make sure windows and doors open easily.",
+          "Choose a meeting spot outside, and make sure everyone knows it.",
+          "Practice your escape plan twice a year, including crawling low and meeting outside.",
+          "Everyone should know the fire number (16) and Rescue 1122, and how to Stop, Drop and Roll.",
+          "Prevent fires: do not overload sockets, replace damaged wires, and never leave cooking or open flames unattended. Faulty wiring is a major cause of fires in hot weather.",
+          "If you keep a fire extinguisher, learn how to use it: pull the pin, aim at the base of the fire, squeeze the lever slowly, and sweep from side to side."
+        ]
+      },
+      {
+        "key": "during",
+        "title": "During",
+        "items": [
+          "Get out, stay out and call for help. Warn everyone in the building as you leave.",
+          "Smoke and poisonous gases kill more people than flames. Stay low and crawl under the smoke.",
+          "Before opening a door, feel it with the back of your hand. If it is hot, do not open it.",
+          "If the door is hot or the way out is blocked: stay in the room, shut the door, block the gaps with wet cloth, and go to a window. Wave a light-coloured cloth or shine a torch to signal, and call 1122.",
+          "If your clothes catch fire: Stop, Drop, cover your face with your hands and Roll until the flames are out.",
+          "Once you are out, call 16 or 1122 and tell them your address."
+        ]
+      },
+      {
+        "key": "after",
+        "title": "After",
+        "items": [
+          "Stay outside and do not go back in until the fire service says it is safe.",
+          "Get burns and smoke exposure checked by a doctor, even if you feel fine.",
+          "Contact your family to say you are safe.",
+          "Do not use anything that was close to the fire (electrics, gas) until a professional has checked it."
+        ]
+      },
+      {
+        "key": "doNot",
+        "title": "Don't",
+        "items": [
+          "Do not stop to collect belongings. Never go back inside for anything or anyone. Tell the firefighters instead.",
+          "Do not use lifts.",
+          "Do not open a door that feels hot.",
+          "Do not hide under a bed or in a cupboard.",
+          "Do not throw water on an oil fire or an electrical fire.",
+          "Do not run if your clothes are on fire. Running feeds the flames."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Get out now. Leave everything." },
+      { "type": "instruction", "text": "Stay low. Crawl under the smoke." },
+      { "type": "instruction", "text": "Clothes on fire? Stop, drop, roll." },
+      { "type": "question", "text": "Is the door hot? Use back of hand.", "yes": 6, "no": 4 },
+      { "type": "instruction", "text": "Open slowly. Use stairs, never lifts." },
+      { "type": "question", "text": "Are you out of the building?", "yes": 8, "no": 4 },
+      { "type": "instruction", "text": "Keep the door shut. Block gaps with cloth." },
+      { "type": "instruction", "text": "Go to a window. Wave a cloth." },
+      { "type": "instruction", "text": "Call 1122 or 16. Give your address." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Home fires", "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire.html" },
+      { "label": "Ready.gov — Home fires", "url": "https://www.ready.gov/home-fires" }
+    ]
+  },
+  {
+    "title": "Heavy Rainfall",
+    "slug": "heavy-rainfall",
+    "category": "natural",
+    "pickerLabel": "Heavy rain / flood",
+    "summary": "Move to higher ground and never walk or drive through floodwater.",
+    "icon": "heavy-rainfall",
+    "published": true,
+    "sections": [
+      {
+        "key": "before",
+        "title": "Before",
+        "items": [
+          "Check weather forecasts and alerts when heavy rain is expected, and listen to local authorities (PMD, NDMA, PDMA).",
+          "Know which roads and areas near you flood, and where the nearest higher ground or shelter is. Plan two ways to get there.",
+          "Agree on a family plan and a meeting place, and keep your emergency kit and phone charged.",
+          "Move valuables, documents and electrical items off the floor.",
+          "Keep important papers, cash and medicines in a waterproof bag you can grab quickly.",
+          "Do not park or camp near rivers, streams or drains. They can flood fast and with little warning."
+        ]
+      },
+      {
+        "key": "during",
+        "title": "During",
+        "items": [
+          "If a flood warning is issued or water is rising, head to higher ground and stay there.",
+          "Turn around, don't drown. Do not walk, swim or drive through floodwater. It is often deeper and faster than it looks.",
+          "Just 6 inches (15 cm) of moving water can knock you off your feet, and about 12 inches (30 cm) can carry a car away.",
+          "Stay away from electric poles, loose wires and anything electrical that is wet. Floods cause electrocutions.",
+          "If your car is caught in rising water, get out and move to higher ground, but only if you can do so safely.",
+          "If you are trapped by moving water, climb to the highest point you can reach and call 1122."
+        ]
+      },
+      {
+        "key": "after",
+        "title": "After",
+        "items": [
+          "Stay out of floodwater. It can hide open drains, sharp objects and live wires, and it is often contaminated.",
+          "Roads can stay flooded long after the rain stops. Wait for official word that it is safe to travel or go home.",
+          "Do not use electrical appliances that have been in water until an electrician has checked them.",
+          "When cleaning up, wear boots and gloves, and wash your hands well afterwards.",
+          "Check on neighbours, especially older people and children."
+        ]
+      },
+      {
+        "key": "doNot",
+        "title": "Don't",
+        "items": [
+          "Do not walk, swim or drive through floodwater, even if it looks shallow.",
+          "Do not ride a bike or motorbike through flowing water.",
+          "Do not touch electric poles, wires or switches with wet hands or while standing in water.",
+          "Do not stay near rivers, streams or drains during heavy rain.",
+          "Do not ignore evacuation warnings."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Move to higher ground now." },
+      { "type": "instruction", "text": "Never walk or drive through floodwater." },
+      { "type": "question", "text": "Are you trapped by moving water?", "yes": 5, "no": 3 },
+      { "type": "instruction", "text": "Stay away from rivers, drains, power lines." },
+      { "type": "question", "text": "Is everyone on high, dry ground?", "yes": null, "no": 0 },
+      { "type": "instruction", "text": "Go to the highest point. Stay there." },
+      { "type": "instruction", "text": "Call 1122. Do not enter the water." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Flood Preparedness Checklist", "url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/flood/EN_Flood-Preparedness-Checklist.pdf" },
+      { "label": "NOAA via US Department of Commerce — flood safety", "url": "https://www.commerce.gov/node/4290" },
+      { "label": "Rescue 1122 Muzaffargarh — monsoon advice", "url": "https://www.app.com.pk/?p=1031905" }
+    ]
+  },
+  {
+    "title": "Heatwave",
+    "slug": "heatwave",
+    "category": "natural",
+    "pickerLabel": "Extreme heat",
+    "summary": "Stay cool and hydrated, and know the signs of heat exhaustion and heat stroke.",
+    "icon": "heatwave",
+    "published": true,
+    "sections": [
+      {
+        "key": "before",
+        "title": "Before",
+        "items": [
+          "Check PMD / NDMA heatwave alerts and forecasts, and plan your day around them.",
+          "Keep drinking water and ORS at home. Plan where you can cool down if the power goes out.",
+          "Choose light, loose, light-coloured clothing and a hat or umbrella.",
+          "Know who is at higher risk: babies and children, older people, people who work outdoors, and people with heart disease or other long-term illness. Check on them.",
+          "Make sure wiring and sockets are in good condition. Overloaded wiring causes many fires in hot weather."
+        ]
+      },
+      {
+        "key": "during",
+        "title": "During",
+        "items": [
+          "Slow down, stay hydrated and spend as much time as you can indoors or in shade.",
+          "Avoid direct sunlight between 11 am and 4 pm, when it is hottest.",
+          "Drink water regularly, even before you feel thirsty.",
+          "Take cool showers, use wet cloths, and keep fans or cooling on if you can.",
+          "If the power is out, go somewhere cool such as a relative's home, a mall, a library or a cooling centre.",
+          "Know the warning signs:",
+          "Heat cramps: heavy sweating and muscle pain.",
+          "Heat exhaustion: cool, pale, clammy skin; fast or weak pulse; headache, dizziness, nausea or vomiting; tiredness or weakness.",
+          "Heat stroke (an emergency): high body temperature; hot, red skin that may be dry or damp; fast strong pulse; confusion; passing out.",
+          "Heat exhaustion first aid: move them somewhere cool, loosen or remove tight clothing, cool them with wet cloths or water spray, and give small sips of cool water if they are awake.",
+          "Heat stroke first aid: call 1122 straight away, then keep cooling them while you wait."
+        ]
+      },
+      {
+        "key": "after",
+        "title": "After",
+        "items": [
+          "Keep drinking fluids and rest, even if you feel better. Your body needs time to recover.",
+          "Watch yourself and others for headache, tiredness or dizziness over the next day.",
+          "Check on neighbours and relatives who live alone."
+        ]
+      },
+      {
+        "key": "doNot",
+        "title": "Don't",
+        "items": [
+          "Do not stay out in the sun between 11 am and 4 pm.",
+          "Do not leave children, older people or pets in a parked car, even for a minute.",
+          "Do not do heavy exercise or hard physical work in the heat.",
+          "Do not give drinks to someone who is confused, vomiting or unconscious.",
+          "Do not ignore signs of heat exhaustion. It can turn into heat stroke."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Move to a cool, shaded place." },
+      { "type": "question", "text": "Confused, or hard to wake?", "yes": 5, "no": 2 },
+      { "type": "instruction", "text": "Loosen clothes. Cool with wet cloths." },
+      { "type": "instruction", "text": "Give small sips of water." },
+      { "type": "question", "text": "Are they getting better?", "yes": null, "no": 5 },
+      { "type": "instruction", "text": "Call 1122 now. Stay with them." },
+      { "type": "instruction", "text": "Keep cooling: wet cloths, water spray, fan." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Extreme heat safety", "url": "https://www.redcross.org/about-us/news-and-events/news/2025/dangerous-extreme-heat-on-the-way--follow-these-safety-steps.html" },
+      { "label": "NDMA — Heatwave Advisory (25 April 2025)", "url": "https://mocc.gov.pk/SiteImage/Misc/files/NDMA%20Heatwave%20Advisory%20(25%20April%202025)%20Final.pdf" },
+      { "label": "Rescue 1122 Rawalpindi — heatwave advice", "url": "https://www.app.com.pk/?p=1236302" }
+    ]
+  },
+  {
+    "title": "Severe Bleeding",
+    "slug": "severe-bleeding",
+    "category": "medical",
+    "pickerLabel": "Bad bleeding",
+    "summary": "Call for help and press hard on the wound until it stops.",
+    "icon": "severe-bleeding",
+    "published": true,
+    "sections": [
+      {
+        "key": "recognize",
+        "title": "Signs",
+        "items": [
+          "Blood is spurting, pooling on the ground, or soaking quickly through clothes or cloth.",
+          "Bleeding does not slow down or stop when you press on it.",
+          "The wound is deep, large, or on the head, neck, chest or belly.",
+          "The person looks pale, cold, sweaty, weak, confused or drowsy. These are signs of shock from blood loss.",
+          "Someone can die from severe blood loss in a few minutes, so act straight away."
+        ]
+      },
+      {
+        "key": "whatToDo",
+        "title": "What to do",
+        "items": [
+          "Make sure the area is safe, then call 1122 or ask someone to call. Put the phone on speaker so your hands stay free.",
+          "Use gloves if you have them, but do not wait to find any. Starting pressure fast matters most.",
+          "Expose the wound and find where the blood is coming from.",
+          "Cover it with a clean dressing or cloth, or use your hands or a folded piece of clothing, and press firmly and steadily straight onto the wound.",
+          "Keep pressing without lifting to check. If blood soaks through, put more cloth on top and press harder. Do not remove the first layer.",
+          "Keep pressing until the bleeding stops, help arrives, or you cannot continue.",
+          "For life-threatening bleeding on an arm or leg that pressure does not control, use a proper tourniquet if one is available and you know how. Place it above the wound and tighten until the bleeding stops.",
+          "When the bleeding stops, secure the dressing firmly with a bandage and check that the hand or foot below it is still warm and has feeling.",
+          "Lay the person down and keep them warm. Watch their breathing and how alert they are until help arrives.",
+          "If an object is stuck in the wound, leave it in. Press on both sides of it and pad around it."
+        ]
+      },
+      {
+        "key": "whatNotToDo",
+        "title": "Don't",
+        "items": [
+          "Do not take off a cloth that is soaked with blood. Add more on top.",
+          "Do not pull out an object that is stuck in the wound.",
+          "Do not use a tourniquet on the head, neck, chest or belly. It is only for arms and legs.",
+          "Do not waste time cleaning a deep wound or looking for perfect supplies.",
+          "Do not give the person food or drink.",
+          "Do not leave them alone."
+        ]
+      },
+      {
+        "key": "whenToSeekHelp",
+        "title": "When to call 1122",
+        "items": [
+          "Call 1122 straight away for any bleeding that is heavy, spurting or does not stop with firm pressure.",
+          "Call for any deep wound, or any wound to the head, neck, chest or belly.",
+          "Call if the person is pale, cold, confused, very weak or fainting.",
+          "Call if an object is stuck in the wound.",
+          "If bleeding stops, a wound that is deep, dirty or gaping still needs a doctor."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Call 1122. Put phone on speaker." },
+      { "type": "instruction", "text": "Press hard on the wound with cloth." },
+      { "type": "instruction", "text": "Keep pressing. Do not lift to check." },
+      { "type": "question", "text": "Is blood soaking through the cloth?", "yes": 4, "no": 5 },
+      { "type": "instruction", "text": "Add more cloth on top. Press harder." },
+      { "type": "instruction", "text": "Keep pressing until help arrives." },
+      { "type": "instruction", "text": "Lay them down. Keep them warm." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Life-threatening bleeding", "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external" },
+      { "label": "American Red Cross — How to apply a tourniquet", "url": "https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet" }
+    ]
+  },
+  {
+    "title": "Burns",
+    "slug": "burns",
+    "category": "medical",
+    "pickerLabel": "A burn",
+    "summary": "Cool the burn under running water for 20 minutes, then cover it loosely.",
+    "icon": "burns",
+    "published": true,
+    "sections": [
+      {
+        "key": "recognize",
+        "title": "Signs",
+        "items": [
+          "Superficial burn: red, painful skin with no blisters, like mild sunburn.",
+          "Partial-thickness burn: blisters, very painful, red or wet-looking skin.",
+          "Deep (full-thickness) burn: white, brown, leathery or charred skin. It may hurt less or feel numb because the nerves are damaged. Even a small deep burn is serious.",
+          "Burns can come from hot liquids or steam (scalds), flames, hot objects, electricity and chemicals."
+        ]
+      },
+      {
+        "key": "whatToDo",
+        "title": "What to do",
+        "items": [
+          "Move the person away from the source of the burn. If the cause is electrical, switch off the power first. Do not touch them until it is off.",
+          "Cool the burn straight away under clean, cool or lukewarm running water for 20 minutes. The sooner you start, the better. Red Cross guidance ranges from 10 to 20 minutes, and 20 is the safe target.",
+          "While cooling, gently remove rings, watches and tight clothing near the burn before it swells. Leave anything that is stuck to the skin.",
+          "Keep the rest of the person warm, especially with large burns or children, so they do not get cold while you cool the burn.",
+          "After cooling, cover the burn loosely with cling film or a clean, non-fluffy dressing. Lay the cling film along the burn rather than wrapping it tightly around.",
+          "Chemical burns: brush off any dry powder, then rinse with plenty of running water for at least 20 minutes and remove clothing the chemical touched. Protect your own skin.",
+          "If there is no running water, use a clean cool compress or cold drinks or milk until you can reach water.",
+          "A painkiller such as paracetamol can help with the pain, if the person can take it safely."
+        ]
+      },
+      {
+        "key": "whatNotToDo",
+        "title": "Don't",
+        "items": [
+          "Do not use ice, iced water or very cold water. It can damage the skin further.",
+          "Do not put butter, oil, toothpaste, creams, ointments or home remedies on a fresh burn.",
+          "Do not burst blisters.",
+          "Do not use fluffy dressings like cotton wool, which stick to the burn.",
+          "Do not pull off clothing that is stuck to the burn.",
+          "Do not wrap the burn tightly."
+        ]
+      },
+      {
+        "key": "whenToSeekHelp",
+        "title": "When to call 1122",
+        "items": [
+          "Call 1122 or go to hospital straight away if the burn is large (bigger than the person's hand), deep, white or charred, or very painful or numb.",
+          "Go straight away if the burn is on the face, hands, feet, genitals or over a joint.",
+          "Any electrical or chemical burn needs medical care.",
+          "Seek help if the person breathed in smoke or has trouble breathing.",
+          "Always seek medical advice for a burn on a baby or child.",
+          "Get checked if the person feels unwell, or if the burn looks infected later (more pain, swelling, pus, fever)."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "instruction", "text": "Move away from the heat source." },
+      { "type": "instruction", "text": "Cool under running water, 20 minutes." },
+      { "type": "instruction", "text": "While cooling, remove rings and tight items." },
+      { "type": "question", "text": "Is it large, deep, or on face?", "yes": 4, "no": 5 },
+      { "type": "instruction", "text": "Call 1122. Keep cooling until help comes." },
+      { "type": "instruction", "text": "Cover loosely with cling film or clean cloth." },
+      { "type": "instruction", "text": "Do not burst blisters or use creams." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Burns", "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/burns" },
+      { "label": "British Red Cross — Burns", "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns" },
+      { "label": "NHS — Burns and scalds treatment", "url": "https://www.nhs.uk/conditions/burns-and-scalds/treatment/" }
+    ]
+  },
+  {
+    "title": "Choking",
+    "slug": "choking",
+    "category": "medical",
+    "pickerLabel": "Someone is choking",
+    "summary": "If they cannot cough, talk or breathe, give 5 back blows then 5 abdominal thrusts.",
+    "note": "This guide is for adults and children over 1 year. Babies under 1 need a different technique, so take a first-aid course for that.",
+    "icon": "choking",
+    "published": true,
+    "sections": [
+      {
+        "key": "recognize",
+        "title": "Signs",
+        "items": [
+          "Mild choking: the person can still cough forcefully, speak or cry.",
+          "Severe choking: they cannot speak, cry, cough or breathe, may make high-pitched noises, and clutch their throat.",
+          "Skin may first look flushed, then turn pale or bluish as oxygen runs low.",
+          "They may panic, and can pass out if the blockage is not cleared.",
+          "Eating too fast, or talking or laughing with food in the mouth, raises the risk."
+        ]
+      },
+      {
+        "key": "whatToDo",
+        "title": "What to do",
+        "items": [
+          "Ask \"Are you choking?\" If they can cough forcefully, let them keep coughing and stay with them. Coughing may clear it.",
+          "If they cannot cough, speak or breathe: shout for someone to call 1122 while you start helping.",
+          "Give 5 back blows. Stand to the side and slightly behind them, support their chest with one arm, and lean them forward. Strike firmly between the shoulder blades with the heel of your other hand, 5 times.",
+          "Then give 5 abdominal thrusts. Stand behind them, place a fist just above the belly button, cover it with your other hand and pull sharply inward and upward, 5 times.",
+          "Keep alternating 5 back blows and 5 abdominal thrusts until the object comes out, they can breathe or cough, or help arrives.",
+          "If you are alone with them, give the blows and thrusts first, then call 1122.",
+          "If the person is pregnant, or too large to wrap your arms around, give chest thrusts instead: hands at the base of the breastbone, and press hard and fast.",
+          "If they stop responding: lay them on the floor, call 1122 and start CPR if you are trained. Each time you open the mouth, look inside and take out an object only if you can see it.",
+          "If you are choking alone: call 1122, then give yourself abdominal thrusts. Make a fist above your belly button, grip it with your other hand and press hard inward and upward, or lean over a hard surface such as a chair back and push into it.",
+          "Some courses teach only abdominal thrusts. If you have not been taught back blows, abdominal thrusts alone are acceptable."
+        ]
+      },
+      {
+        "key": "whatNotToDo",
+        "title": "Don't",
+        "items": [
+          "Do not sweep a finger blindly in the mouth. Only remove an object you can see.",
+          "Do not slap the back while they are coughing well. Let them cough.",
+          "Do not give water or food while they are choking.",
+          "Do not do abdominal thrusts on a baby under 1.",
+          "Do not stop until the object is out or help takes over.",
+          "Do not leave the person alone."
+        ]
+      },
+      {
+        "key": "whenToSeekHelp",
+        "title": "When to call 1122",
+        "items": [
+          "Call 1122 straight away if they cannot cough, speak or breathe, are turning blue, or become unresponsive.",
+          "Get medical care for anyone who needed abdominal thrusts, even if they seem fine now.",
+          "See a doctor if they keep coughing, have pain or trouble swallowing or breathing after the object comes out."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "question", "text": "Can they cough, talk, or cry?", "yes": 1, "no": 2 },
+      { "type": "question", "text": "Let them cough. Did it clear?", "yes": null, "no": 2 },
+      { "type": "instruction", "text": "Shout for someone to call 1122." },
+      { "type": "instruction", "text": "Give 5 back blows between shoulder blades." },
+      { "type": "instruction", "text": "Give 5 thrusts: fist above belly button." },
+      { "type": "question", "text": "Did the object come out?", "yes": null, "no": 6 },
+      { "type": "question", "text": "Are they unresponsive?", "yes": 7, "no": 3 },
+      { "type": "instruction", "text": "Lay them down. Start CPR if trained." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Adult and child choking", "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking" },
+      { "label": "Mayo Clinic — Choking first aid", "url": "https://www.mayoclinic.org/first-aid/choking/ART-20056637" }
+    ]
+  },
+  {
+    "title": "Fainting",
+    "slug": "fainting",
+    "category": "medical",
+    "pickerLabel": "Someone fainted",
+    "summary": "Lay them flat, raise their legs, and call 1122 if they do not wake up quickly.",
+    "icon": "fainting",
+    "published": true,
+    "sections": [
+      {
+        "key": "recognize",
+        "title": "Signs",
+        "items": [
+          "Fainting is a short loss of consciousness because not enough blood reaches the brain. Most people wake within a minute or so.",
+          "Warning signs before it happens: dizziness or light-headedness, blurred vision, ringing in the ears, nausea, pale or clammy skin, and feeling hot or weak.",
+          "Common triggers: standing for a long time, heat, crowded rooms, dehydration, skipped meals, pain, and strong emotion or fear.",
+          "While they are out, the person is limp and does not respond. Their pulse may slow down, then pick up again as they recover."
+        ]
+      },
+      {
+        "key": "whatToDo",
+        "title": "What to do",
+        "items": [
+          "If you feel faint yourself: sit or lie down straight away. Put your head level with your heart, cross your legs and tense your leg muscles.",
+          "If someone faints: check they are safe and have no obvious injury, then lay them on their back.",
+          "If they are breathing and not injured, raise their legs about 30 cm (12 inches) above the heart. Prop them on a bag or cushion.",
+          "Loosen tight clothing such as a collar, belt or tie, and give them fresh air. Ask bystanders to step back.",
+          "Check their breathing and stay with them. They should start waking within a minute or so.",
+          "When they wake, reassure them and help them sit up slowly over a few minutes. If they feel faint again, lay them down again.",
+          "Once they are fully awake, give small sips of water.",
+          "If they stay unresponsive but are breathing, call 1122 and place them on their side in the recovery position. Keep checking their breathing.",
+          "If they are not breathing, call 1122 and start CPR if you are trained."
+        ]
+      },
+      {
+        "key": "whatNotToDo",
+        "title": "Don't",
+        "items": [
+          "Do not sit or stand them up quickly. They may faint again.",
+          "Do not give food or drink until they are fully awake.",
+          "Do not leave them alone.",
+          "Do not move them if you suspect a head, neck or back injury from the fall. Call 1122 instead.",
+          "Do not crowd around them."
+        ]
+      },
+      {
+        "key": "whenToSeekHelp",
+        "title": "When to call 1122",
+        "items": [
+          "Call 1122 if they do not wake within about a minute, or are not breathing normally.",
+          "Call if they hurt their head or were injured in the fall.",
+          "Call if they have chest pain, a very fast or irregular heartbeat, trouble breathing or speaking, or a seizure.",
+          "Call if they faint with no warning, faint again and again, or faint during exercise.",
+          "Call if the person is pregnant, has diabetes or heart disease, or is older and fainted for no clear reason.",
+          "Even after a quick recovery, see a doctor if you are not sure why it happened."
+        ]
+      }
+    ],
+    "emergencySteps": [
+      { "type": "question", "text": "Are they breathing?", "yes": 1, "no": 5 },
+      { "type": "instruction", "text": "Lay them flat. Raise legs 30 cm." },
+      { "type": "instruction", "text": "Loosen tight clothing. Give fresh air." },
+      { "type": "question", "text": "Are they waking up?", "yes": 4, "no": 5 },
+      { "type": "question", "text": "Sit up slowly. Feel better now?", "yes": null, "no": 1 },
+      { "type": "instruction", "text": "Call 1122 now. Stay with them." },
+      { "type": "instruction", "text": "Not breathing? Start CPR if trained." }
+    ],
+    "sources": [
+      { "label": "American Red Cross — Fainting", "url": "https://redcross.org/take-a-class/resources/learn-first-aid/fainting" },
+      { "label": "Mayo Clinic — Dehydration first aid", "url": "https://www.mayoclinic.org/first-aid/first-aid-dehydration/basics/art-20056606" },
+      { "label": "St John Ambulance — Fainting", "url": "https://www.sja.org.uk/first-aid-advice/fainting/" }
+    ]
+  }
+]
