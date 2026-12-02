@@ -2,10 +2,6 @@ import { useEffect, useState } from 'react'
 
 import {
   ArrowLeft,
-  HouseLine,
-  Fire,
-  CloudRain,
-  Sun,
   Heartbeat,
   Warning,
 } from '@phosphor-icons/react'
@@ -19,6 +15,10 @@ import {
   BleedingArt,
   BurnArt,
   FaintingArt,
+  EarthquakeArt,
+  FireArt,
+  HeavyRainfallArt,
+  HeatwaveArt,
 } from '../../components/guideArt'
 
 import { getGuides } from '../learn/guidesApi'
@@ -28,10 +28,10 @@ const EMERGENCY_ICONS = {
   'severe-bleeding': BleedingArt,
   burns: BurnArt,
   fainting: FaintingArt,
-  earthquake: HouseLine,
-  fire: Fire,
-  'heavy-rainfall': CloudRain,
-  heatwave: Sun,
+  earthquake: EarthquakeArt,
+  fire: FireArt,
+  'heavy-rainfall': HeavyRainfallArt,
+  heatwave: HeatwaveArt,
 }
 
 function EmergencyPicker() {
@@ -168,11 +168,7 @@ function EmergencySection({ title, items, navigate }) {
             }
           >
             <span className="emergency-icon">
-              {item.type === 'medical' ? (
-                <item.icon size={40} />
-              ) : (
-                <item.icon size={32} weight="duotone" />
-              )}
+              <item.icon size={40} />
             </span>
 
             <span>{item.label}</span>

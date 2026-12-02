@@ -12,7 +12,6 @@ const CUSHION = '#a9c2de'; // soft blue, reads on the teal-tint circle
 
 // Disaster signs stay in the Learn palette (index.css tokens) so the row is
 // cohesive: navy --text frames, burnt-orange --warning accents, --teal water.
-const NAVY = '#1c2541'; // --text
 const AMBER = '#9a4a08'; // --warning
 const CREAM = '#fdf0d5'; // --warning-bg
 const TEAL = '#0f6b67'; // --teal
@@ -98,58 +97,102 @@ export const FaintingArt = (p) => (
   </Art>
 );
 
-// Diamond warning sign: a cracked, shaking house.
+
 export const EarthquakeArt = (p) => (
   <Art title="Earthquake" {...p}>
-    <path d="M24 4 44 24 24 44 4 24Z" fill="none" stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
-    <path d="M24 15.5 32.5 22.5V32H15.5V22.5Z" fill={NAVY} />
-    <path d="M24 17l-2.2 4 3 2.6-2.2 4 2 3.4" fill="none" stroke={CREAM} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    <g fill="none" stroke={NAVY} strokeWidth="2.2" strokeLinecap="round">
-      <path d="M12.5 28c-1.6 1.8-1.6 3.8 0 5.6" />
-      <path d="M35.5 28c1.6 1.8 1.6 3.8 0 5.6" />
+    <rect x="11" y="20" width="26" height="22" rx="3" fill={SKIN} />
+    <path
+      d="M5 23L24 7L43 23Z"
+      fill={BODY}
+      strokeLinejoin="round"
+      stroke={BODY}
+      strokeWidth="3"
+    />
+    <rect x="16" y="25" width="6" height="7" rx="1.5" fill={CREAM} />
+    <rect x="28" y="30" width="6" height="12" rx="2" fill={AMBER} />
+    <path
+      d="M26 19l-4 7 5 5-4 6 3 5"
+      fill="none"
+      stroke={AMBER}
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <g
+      fill="none"
+      stroke={BODY}
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    >
+      <path d="M5 28l-2 5 2 5" />
+      <path d="M43 28l2 5-2 5" />
     </g>
   </Art>
 );
 
-// Triangle warning sign: a thermometer (extreme heat).
-export const HeatwaveArt = (p) => (
-  <Art title="Extreme heat" {...p}>
-    <path d="M24 6 42.5 38H5.5Z" fill="none" stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
-    <rect x="21.5" y="12.5" width="5" height="19" rx="2.5" fill={CREAM} stroke={NAVY} strokeWidth="2" />
-    <path d="M24 19V31" stroke={AMBER} strokeWidth="2.6" strokeLinecap="round" />
-    <circle cx="24" cy="32.5" r="4.4" fill={AMBER} stroke={NAVY} strokeWidth="2" />
-    <g stroke={NAVY} strokeWidth="1.6" strokeLinecap="round">
-      <path d="M27 16.5h2.4" />
-      <path d="M27 20h2.4" />
-      <path d="M27 23.5h2.4" />
-    </g>
-  </Art>
-);
-
-// Triangle warning sign: a flame (reuses the burn-card flame).
 export const FireArt = (p) => (
   <Art title="Fire" {...p}>
-    <path d="M24 6 42.5 38H5.5Z" fill="none" stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
-    <path d="M24 13.5c3.8 4.6 6.2 7.6 6.2 11a6.2 6.2 0 0 1-12.4 0c0-1.9.7-3.6 1.8-5 .6 1.3 1.4 2 2.5 2.3C20.6 19.3 21.6 16.4 24 13.5z" fill={FLAME} />
-    <path d="M24 20.5c2 2 3.2 3.6 3.2 5.5a3.2 3.2 0 0 1-6.4 0c0-1.8 1.2-3.4 3.2-5.5z" fill={FLAME_IN} />
+    <path
+      d="M27 3c2 11-10 13-8 23-5-2-7-6-7-10C5 24 5 30 8 37c3 6 9 9 16 9 11 0 18-8 18-18 0-8-5-15-10-19 1 7-2 10-4 11 2-7 1-12-1-17z"
+      fill={FLAME}
+    />
+    <path
+      d="M25 22c1 6-5 8-4 13-3-1-4-3-4-5-4 5-4 8-2 12 2 3 5 4 9 4 6 0 11-4 11-10 0-5-4-10-6-12 0 5-2 7-3 8 1-4 0-7-1-10z"
+      fill={FLAME_IN}
+    />
+    <path
+      d="M24 34c-4 4-5 6-4 8a5 5 0 0 0 9-2c0-2-2-4-5-6z"
+      fill={CREAM}
+    />
   </Art>
 );
 
-// Storm cloud with a lightning bolt and rain.
 export const HeavyRainfallArt = (p) => (
   <Art title="Heavy rain" {...p}>
     <path
-      d="M12 25C7 25 6 18 11 16.8 11.4 10.5 21 9.5 23 15c6-3 12 1.2 9.5 5.2C37 20.5 36 25.8 31 25Z"
+      d="M11 25a8 8 0 0 1-1-16 12 12 0 0 1 22 2 7 7 0 1 1 4 14z"
       fill={SLATE}
-      stroke={NAVY}
-      strokeWidth="2"
-      strokeLinejoin="round"
     />
-    <path d="M25 24 18.5 32.5H22.5L19 40 29.5 29H24.5Z" fill={AMBER} stroke={NAVY} strokeWidth="1.4" strokeLinejoin="round" />
-    <g fill={TEAL}>
-      <path d="M12 29c1.7 1.9 1.7 3.3 0 4.5-1.7-1.2-1.7-2.6 0-4.5z" />
-      <path d="M34 29c1.7 1.9 1.7 3.3 0 4.5-1.7-1.2-1.7-2.6 0-4.5z" />
-      <path d="M31 37c1.5 1.7 1.5 3 0 4.1-1.5-1.1-1.5-2.4 0-4.1z" />
+    <g
+      stroke={TEAL}
+      strokeWidth="3.5"
+      strokeLinecap="round"
+    >
+      <path d="M13 29l-3 6" />
+      <path d="M25 29l-3 6" />
+      <path d="M37 29l-3 6" />
     </g>
+    <path
+      d="M3 39q5-4 10 0t11 0t11 0t10 0v6H3z"
+      fill={CUSHION}
+    />
+    <path
+      d="M3 43q5-4 10 0t11 0t11 0t10 0v4H3z"
+      fill={TEAL}
+    />
+  </Art>
+);
+
+export const HeatwaveArt = (p) => (
+  <Art title="Extreme heat" {...p}>
+    <circle cx="18" cy="20" r="10" fill="#efb45b" />
+    <g
+      stroke="#efb45b"
+      strokeWidth="3"
+      strokeLinecap="round"
+    >
+      <path d="M18 3v4" />
+      <path d="M18 33v4" />
+      <path d="M1 20h4" />
+      <path d="M31 20h4" />
+      <path d="M6 8l3 3" />
+      <path d="M27 29l3 3" />
+      <path d="M6 32l3-3" />
+      <path d="M27 11l3-3" />
+    </g>
+    <rect x="33" y="9" width="9" height="27" rx="4.5" fill={HANDS} />
+    <circle cx="37.5" cy="38" r="8" fill={HANDS} />
+    <rect x="35.5" y="18" width="4" height="21" rx="2" fill={BLOOD} />
+    <circle cx="37.5" cy="38" r="5" fill={BLOOD} />
   </Art>
 );

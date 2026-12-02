@@ -15,6 +15,10 @@ import {
   BurnArt,
   ChokingArt,
   FaintingArt,
+  EarthquakeArt,
+  FireArt,
+  HeavyRainfallArt,
+  HeatwaveArt,
 } from '../../components/guideArt';
 
 import {
@@ -31,10 +35,10 @@ import { getGuides } from './guidesApi';
 // in the Learn palette. New guides fall back to their category icon until they
 // get an entry here.
 const GUIDE_ICONS = {
-  earthquake: HouseLine,
-  fire: Fire,
-  'heavy-rainfall': CloudRain,
-  heatwave: Sun,
+  earthquake: EarthquakeArt,
+  fire: FireArt,
+  'heavy-rainfall': HeavyRainfallArt,
+  heatwave: HeatwaveArt,
   'severe-bleeding': BleedingArt,
   burns: BurnArt,
   choking: ChokingArt,
@@ -111,11 +115,7 @@ function GuideSection({ title, category, guides }) {
           return (
             <Link key={guide.slug} to={`/guides/${guide.slug}`} className="prepare-card learn-card">
               <span className={`learn-card__icon learn-card__icon--${category}`}>
-                {category === 'medical' ? (
-                  <Icon size={40} />
-                ) : (
-                  <Icon size={32} weight="duotone" />
-                )}
+                <Icon size={40} />
               </span>
               <span className="learn-card__text">
                 <span className="card__title">{guide.title}</span>
