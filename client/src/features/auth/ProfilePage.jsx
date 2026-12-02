@@ -22,33 +22,33 @@ export default function ProfilePage() {
   }
 
   if (!canEdit) {
-  return (
-    <Layout>
-      <div className="profile">
-        <div className="profile__head">
-          <span className="profile__avatar" aria-hidden="true">
-            {user.name.trim().charAt(0).toUpperCase()}
-          </span>
+    return (
+      <Layout>
+        <div className="profile">
+          <div className="profile__head">
+            <span className="profile__avatar" aria-hidden="true">
+              {user.name.trim().charAt(0).toUpperCase()}
+            </span>
 
-          <div>
-            <h1 className="h1">{user.name}</h1>
-            <p className="muted">{user.email}</p>
+            <div>
+              <h1 className="h1">{user.name}</h1>
+              <p className="muted">{user.email}</p>
+            </div>
           </div>
+
+          <WarningBox title="Account changes are unavailable">
+            Reconnect to SafeSteps to manage your account.
+          </WarningBox>
+
+          <section className="section">
+            <Button variant="secondary" onClick={onLogout}>
+              Log out
+            </Button>
+          </section>
         </div>
-
-        <WarningBox title="Account changes are unavailable">
-          Reconnect to SafeSteps to manage your account.
-        </WarningBox>
-
-        <section className="section">
-          <Button variant="secondary" onClick={onLogout}>
-            Log out
-          </Button>
-        </section>
-      </div>
-    </Layout>
-  );
-}
+      </Layout>
+    );
+  }
   if (confirmingDelete) {
     return <DeleteConfirm onCancel={() => setConfirmingDelete(false)} />;
   }
@@ -83,16 +83,22 @@ export default function ProfilePage() {
           <Button variant="secondary" onClick={onLogout}>
             Log out
           </Button>
-          <button type="button" className="text-btn text-btn--warning" onClick={() => setConfirmingDelete(true)}>
-            Delete account
-          </button>
+          {user.role !== 'admin' && (
+            <button
+              type="button"
+              className="text-btn text-btn--warning"
+              onClick={() => setConfirmingDelete(true)}
+            >
+              Delete account
+            </button>
+          )}
         </section>
       </div>
     </Layout>
   );
 }
 
-function DetailsForm() {
+export function DetailsForm() {
   const { user, setUser } = useAuth();
   const [name, setName] = useState(user.name);
   const [error, setError] = useState(null);
@@ -137,7 +143,7 @@ function DetailsForm() {
   );
 }
 
-function PasswordForm() {
+export function PasswordForm() {
   const [form, setForm] = useState({ currentPassword: '', newPassword: '' });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);

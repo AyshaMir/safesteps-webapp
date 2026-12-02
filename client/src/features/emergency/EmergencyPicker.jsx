@@ -1,13 +1,18 @@
+import { useEffect, useState } from 'react'
+
 import {
   ArrowLeft,
   HouseLine,
   Fire,
   CloudRain,
   Sun,
+  Heartbeat,
+  Warning,
 } from '@phosphor-icons/react'
 
 import { useNavigate } from 'react-router-dom'
 import Call1122Bar from '../../components/Call1122Bar'
+import WarningBox from '../../components/WarningBox'
 
 import {
   ChokingArt,
@@ -16,59 +21,70 @@ import {
   FaintingArt,
 } from '../../components/guideArt'
 
-const emergencies = [
-  {
-    label: 'Choking',
-    slug: 'choking',
-    icon: ChokingArt,
-    type: 'medical',
-  },
-  {
-    label: 'Bad bleeding',
-    slug: 'severe-bleeding',
-    icon: BleedingArt,
-    type: 'medical',
-  },
-  {
-    label: 'A burn',
-    slug: 'burns',
-    icon: BurnArt,
-    type: 'medical',
-  },
-  {
-    label: 'Someone fainted',
-    slug: 'fainting',
-    icon: FaintingArt,
-    type: 'medical',
-  },
-  {
-    label: 'Earthquake',
-    slug: 'earthquake',
-    icon: HouseLine,
-    type: 'disaster',
-  },
-  {
-    label: 'Fire',
-    slug: 'fire',
-    icon: Fire,
-    type: 'disaster',
-  },
-  {
-    label: 'Heavy rain / flood',
-    slug: 'heavy-rainfall',
-    icon: CloudRain,
-    type: 'disaster',
-  },
-  {
-    label: 'Extreme heat',
-    slug: 'heatwave',
-    icon: Sun,
-    type: 'disaster',
-  },
-]
+import { getGuides } from '../learn/guidesApi'
+
+const EMERGENCY_ICONS = {
+  choking: ChokingArt,
+  'severe-bleeding': BleedingArt,
+  burns: BurnArt,
+  fainting: FaintingArt,
+  earthquake: HouseLine,
+  fire: Fire,
+  'heavy-rainfall': CloudRain,
+  heatwave: Sun,
+}
 
 function EmergencyPicker() {
   const navigate = useNavigate()
+
+  const [guides, setGuides] = useState(null)
+  const [error, setError] = useState(false)
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+
+    getGuides()
+      .then(data => {
+        if (!cancelled) {
+          setGuides(data.guides)
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setError(true)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [retry])
+
+  function handleRetry() {
+    setError(false)
+    setGuides(null)
+    setRetry(previous => previous + 1)
+  }
+
+  const emergencies = (guides ?? [])
+    .filter(guide =>
+      Array.isArray(guide.emergencySteps) &&
+      guide.emergencySteps.length > 0
+    )
+    .map(guide => ({
+      label: guide.pickerLabel || guide.title,
+      slug: guide.slug,
+      icon:
+        EMERGENCY_ICONS[guide.slug] ??
+        (guide.category === 'medical'
+          ? Heartbeat
+          : Warning),
+      type:
+        guide.category === 'medical'
+          ? 'medical'
+          : 'disaster',
+    }))
 
   const medical = emergencies.filter(
     item => item.type === 'medical'
@@ -95,17 +111,37 @@ function EmergencyPicker() {
       <main className="picker-content">
         <h1>What is happening?</h1>
 
-        <EmergencySection
-          title="MEDICAL EMERGENCIES"
-          items={medical}
-          navigate={navigate}
-        />
+        {error ? (
+          <WarningBox
+            title="Emergency guidance unavailable"
+            onRetry={handleRetry}
+          >
+            If you need urgent help, call 1122.
+          </WarningBox>
+        ) : !guides ? (
+          <p role="status">
+            Loading emergencies...
+          </p>
+        ) : emergencies.length === 0 ? (
+          <p>
+            No emergency guides are currently available.
+            If you need urgent help, call 1122.
+          </p>
+        ) : (
+          <>
+            <EmergencySection
+              title="MEDICAL EMERGENCIES"
+              items={medical}
+              navigate={navigate}
+            />
 
-        <EmergencySection
-          title="DISASTERS"
-          items={disasters}
-          navigate={navigate}
-        />
+            <EmergencySection
+              title="DISASTERS"
+              items={disasters}
+              navigate={navigate}
+            />
+          </>
+        )}
       </main>
 
       <Call1122Bar />
@@ -115,6 +151,8 @@ function EmergencyPicker() {
 }
 
 function EmergencySection({ title, items, navigate }) {
+  if (items.length === 0) return null
+
   return (
     <section className="emergency-section">
       <h2>{title}</h2>
@@ -125,7 +163,9 @@ function EmergencySection({ title, items, navigate }) {
             key={item.slug}
             type="button"
             className={`emergency-tile ${item.type}`}
-            onClick={() => navigate(`/emergency/${item.slug}`)}
+            onClick={() =>
+              navigate(`/emergency/${item.slug}`)
+            }
           >
             <span className="emergency-icon">
               {item.type === 'medical' ? (

@@ -37,6 +37,12 @@ router.put('/me', async (req, res) => {
 // Delete the account and its Prepare data (UserPrep is Person 1's model,
 // so it is removed by collection name to avoid depending on it).
 router.delete('/me', async (req, res) => {
+  if (req.user.role === 'admin') {
+    return res.status(403).json({
+      error: 'Administrator accounts cannot be deleted through the app'
+    });
+  }
+
   const id = new mongoose.Types.ObjectId(req.user.id);
   await mongoose.connection.collection('userpreps').deleteOne({ user: id });
   await User.deleteOne({ _id: id });

@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Guide = require('../models/Guide');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { validateGuide } = require('./guideValidation');
+
 
 // Public: published guides for Learn, the Guide page and Emergency Mode.
 const publicRouter = express.Router();
@@ -73,10 +75,32 @@ function duplicateSlug(err, res) {
 adminRouter.post('/', async (req, res) => {
   const body = req.body ?? {};
   const fields = guideFieldErrors(body, false);
-  if (fields) return res.status(400).json({ error: 'Please check the highlighted fields', fields });
+
+  if (fields) {
+    return res.status(400).json({
+      error: 'Please check the highlighted fields',
+      fields
+    });
+  }
+
+  const candidate = {
+    published: false,
+    sections: [],
+    emergencySteps: [],
+    sources: [],
+    ...pick(body),
+  };
+
+  const validationError = validateGuide(candidate);
+
+  if (validationError) {
+    return res.status(400).json({
+      error: validationError
+    });
+  }
 
   try {
-    const guide = await Guide.create(pick(body));
+    const guide = await Guide.create(candidate);
     res.status(201).json({ guide });
   } catch (err) {
     if (!duplicateSlug(err, res)) throw err;
@@ -86,15 +110,47 @@ adminRouter.post('/', async (req, res) => {
 adminRouter.put('/:id', async (req, res) => {
   const body = req.body ?? {};
   const fields = guideFieldErrors(body, true);
-  if (fields) return res.status(400).json({ error: 'Please check the highlighted fields', fields });
-  if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ error: 'Guide not found' });
+
+  if (fields) {
+    return res.status(400).json({
+      error: 'Please check the highlighted fields',
+      fields
+    });
+  }
+
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).json({
+      error: 'Guide not found'
+    });
+  }
 
   try {
-    const guide = await Guide.findByIdAndUpdate(req.params.id, pick(body), {
-      returnDocument: 'after',
-      runValidators: true,
-    });
-    if (!guide) return res.status(404).json({ error: 'Guide not found' });
+    const guide = await Guide.findById(req.params.id);
+
+    if (!guide) {
+      return res.status(404).json({
+        error: 'Guide not found'
+      });
+    }
+
+    const changes = pick(body);
+
+    const candidate = {
+      ...guide.toObject(),
+      ...changes,
+    };
+
+    const validationError = validateGuide(candidate);
+
+    if (validationError) {
+      return res.status(400).json({
+        error: validationError
+      });
+    }
+
+    guide.set(changes);
+    await guide.save();
+
     res.json({ guide });
   } catch (err) {
     if (!duplicateSlug(err, res)) throw err;
@@ -102,11 +158,46 @@ adminRouter.put('/:id', async (req, res) => {
 });
 
 adminRouter.patch('/:id/publish', async (req, res) => {
-  const published = Boolean(req.body?.published);
-  const guide = mongoose.isValidObjectId(req.params.id)
-    ? await Guide.findByIdAndUpdate(req.params.id, { published }, { returnDocument: 'after' })
-    : null;
-  if (!guide) return res.status(404).json({ error: 'Guide not found' });
+  const published = req.body?.published;
+
+  if (typeof published !== 'boolean') {
+    return res.status(400).json({
+      error: 'Published must be true or false.'
+    });
+  }
+
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(404).json({
+      error: 'Guide not found'
+    });
+  }
+
+  const guide = await Guide.findById(req.params.id);
+
+  if (!guide) {
+    return res.status(404).json({
+      error: 'Guide not found'
+    });
+  }
+
+  if (published) {
+    const candidate = {
+      ...guide.toObject(),
+      published: true,
+    };
+
+    const validationError = validateGuide(candidate);
+
+    if (validationError) {
+      return res.status(400).json({
+        error: validationError
+      });
+    }
+  }
+
+  guide.published = published;
+  await guide.save();
+
   res.json({ guide });
 });
 

@@ -26,6 +26,8 @@ import ProfilePage from './features/auth/ProfilePage'
 import ProtectedRoute from './features/auth/ProtectedRoute'
 import AdminRoute from './features/auth/AdminRoute'
 import AdminLayout from './features/admin/AdminLayout'
+import AdminDashboard from './features/admin/AdminDashboard'
+import AdminAccountPage from './features/admin/AdminAccountPage'
 import AdminChecklistPage from './features/admin/checklist/AdminChecklistPage'
 
 // Shared components
@@ -129,6 +131,11 @@ function AppRoutes() {
 
         <Route
           index
+          element={<AdminDashboard />}
+        />
+
+        <Route
+          path="guides"
           element={<AdminGuidesPage />}
         />
 
@@ -145,6 +152,11 @@ function AppRoutes() {
         <Route
           path="checklist"
           element={<AdminChecklistPage />}
+        />
+
+        <Route
+          path="account"
+          element={<AdminAccountPage />}
         />
 
         <Route
