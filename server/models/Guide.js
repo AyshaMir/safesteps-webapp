@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 
-// One model for both guide formats. `category` decides which section keys are used:
-//   natural -> before | during | after | doNot
-//   medical -> recognize | whatToDo | whatNotToDo | whenToSeekHelp
+// One model for both guide formats. Each guide defines its own ordered sections
+// (free-form `key` + display `title`); the Guide page builds its jump bar from
+// them, and keys like `doNot` / `whatNotToDo` / `mistakes` render as amber "Don't"
+// lists. `category` (natural | medical) only drives grouping and icon tint.
 // No delete anywhere in the app: unpublish instead.
 
 const sectionSchema = new mongoose.Schema(

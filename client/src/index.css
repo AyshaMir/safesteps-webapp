@@ -1098,6 +1098,42 @@ button.home-card {
   font-weight: 600;
   line-height: 1.4;
 }
+.guide-agetoggle {
+  margin: 14px 0 0;
+}
+.guide-agetoggle__q {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.guide-agetoggle__options {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--warm-tint);
+  border-radius: var(--r-pill);
+}
+.guide-agetoggle__btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.guide-agetoggle__btn.is-active {
+  background: var(--teal);
+  color: #fff;
+}
+.guide-agetoggle__caption {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
 .guide__start {
   margin-top: 16px;
 }
