@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/useAuth'
+import { useEffect } from 'react'
+import { prefetchGuides } from './pwa/prefetchGuides'
 
 // Person 1
 import Home from './Home'
@@ -184,11 +186,24 @@ function AppRoutes() {
 }
 
 function App() {
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => prefetchGuides())
+
+      return () => window.cancelIdleCallback(id)
+    }
+
+    const timer = setTimeout(() => prefetchGuides(), 2000)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <AuthProvider>
       <AppRoutes />
     </AuthProvider>
   )
 }
+
 
 export default App

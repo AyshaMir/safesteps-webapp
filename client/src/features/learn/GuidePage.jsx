@@ -5,12 +5,13 @@ import LoadingPage from '../../components/LoadingPage';
 import WarningBox from '../../components/WarningBox';
 import { getGuide } from './guidesApi';
 import { ArrowLeft } from '@phosphor-icons/react';
+import { variantGroupFor } from './guideVariants';
 
 // Shown once at the top of every guide (SCREENS.md §6 note).
 const DISCLAIMER = "First-aid guidance only. It doesn't replace training or a doctor.";
 
 // Section keys whose items are "Don't" advice: shown in warning amber with "!".
-const DONT_KEYS = new Set(['doNot', 'whatNotToDo']);
+const DONT_KEYS = new Set(['doNot', 'whatNotToDo', 'mistakes']);
 
 export default function GuidePage() {
   const { slug } = useParams();
@@ -94,6 +95,10 @@ export default function GuidePage() {
           {guide.summary && <p>{guide.summary}</p>}
         </header>
 
+        {variantGroupFor(guide.slug) && (
+          <AgeToggle group={variantGroupFor(guide.slug)} current={guide.slug} />
+        )}
+
         <p className="guide__disclaimer">{DISCLAIMER}</p>
 
         {guide.note && <p className="guide__note">{guide.note}</p>}
@@ -124,6 +129,30 @@ export default function GuidePage() {
         {guide.sources?.length > 0 && <Sources sources={guide.sources} />}
       </article>
     </Layout>
+  );
+}
+
+// Age chooser shown on guides that have an under-1 / over-1 variant (choking).
+// The current guide is the active chip; the other is a link to its guide.
+function AgeToggle({ group, current }) {
+  return (
+    <div className="guide-agetoggle">
+      <span className="guide-agetoggle__q">{group.question}</span>
+      <div className="guide-agetoggle__options" role="group" aria-label={group.question}>
+        {group.options.map((o) =>
+          o.slug === current ? (
+            <span key={o.slug} className="guide-agetoggle__btn is-active" aria-current="true">
+              {o.label}
+            </span>
+          ) : (
+            <Link key={o.slug} to={`/guides/${o.slug}`} className="guide-agetoggle__btn">
+              {o.label}
+            </Link>
+          )
+        )}
+      </div>
+      {group.caption && <p className="guide-agetoggle__caption">{group.caption}</p>}
+    </div>
   );
 }
 

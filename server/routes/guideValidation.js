@@ -174,26 +174,36 @@ function validateGuide(guide) {
       return 'Add a summary before publishing.';
     }
 
-    const requiredKeys = guide.category === 'medical'
-      ? ['recognize', 'whatToDo', 'whatNotToDo', 'whenToSeekHelp']
-      : ['before', 'during', 'after', 'doNot'];
-
-    if (!Array.isArray(guide.sections)) {
-      return 'Guide sections must be an array.';
+    if (
+      !Array.isArray(guide.sections) ||
+      guide.sections.length === 0
+    ) {
+      return 'Add at least one guide section before publishing.';
     }
 
-    for (const key of requiredKeys) {
-      const section = guide.sections.find(
-        item => item && item.key === key
-      );
+    const sectionKeys = new Set();
 
+    for (const section of guide.sections) {
       if (
         !section ||
-        !isNonEmptyString(section.title) ||
-        !Array.isArray(section.items) ||
-        !section.items.some(isNonEmptyString)
+        !isNonEmptyString(section.key) ||
+        !isNonEmptyString(section.title)
       ) {
-        return `Complete the ${key} section before publishing.`;
+        return 'Every section must have a key and title.';
+      }
+
+      if (sectionKeys.has(section.key)) {
+        return 'Guide section keys must be unique.';
+      }
+
+      sectionKeys.add(section.key);
+
+      if (
+        !Array.isArray(section.items) ||
+        section.items.length === 0 ||
+        !section.items.every(isNonEmptyString)
+      ) {
+        return `Complete the ${section.title} section before publishing.`;
       }
     }
 

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 
 import {
@@ -22,6 +23,7 @@ import {
 } from '../../components/guideArt'
 
 import { getGuides } from '../learn/guidesApi'
+import { HIDDEN_FROM_LEARN } from '../learn/guideVariants'
 
 const EMERGENCY_ICONS = {
   choking: ChokingArt,
@@ -40,6 +42,7 @@ function EmergencyPicker() {
   const [guides, setGuides] = useState(null)
   const [error, setError] = useState(false)
   const [retry, setRetry] = useState(0)
+  const [showChokingAge, setShowChokingAge] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -67,7 +70,17 @@ function EmergencyPicker() {
     setRetry(previous => previous + 1)
   }
 
+  function selectEmergency(slug) {
+    if (slug === 'choking') {
+      setShowChokingAge(true)
+      return
+    }
+
+    navigate(`/emergency/${slug}`)
+  }
+
   const emergencies = (guides ?? [])
+    .filter(guide => !HIDDEN_FROM_LEARN.has(guide.slug))
     .filter(guide =>
       Array.isArray(guide.emergencySteps) &&
       guide.emergencySteps.length > 0
@@ -94,6 +107,68 @@ function EmergencyPicker() {
     item => item.type === 'disaster'
   )
 
+  // Choking age selection
+  if (showChokingAge) {
+    const availableVariants = (guides ?? []).filter(
+      guide =>
+        ['choking', 'choking-baby'].includes(guide.slug) &&
+        guide.emergencySteps?.length > 0
+    )
+
+    return (
+      <div className="panic-page emergency-picker-page">
+        <header className="panic-header">
+          <button
+            type="button"
+            className="back-button"
+            aria-label="Back to emergencies"
+            onClick={() => setShowChokingAge(false)}
+          >
+            <ArrowLeft size={26} weight="bold" />
+          </button>
+        </header>
+
+        <main className="picker-content">
+          <h1>Who is choking?</h1>
+
+          <p className="choking-age-caption">
+            Choose the correct age group.
+            First-aid instructions are different for babies.
+          </p>
+
+          <div className="choking-age-options">
+            {['choking', 'choking-baby'].map(slug => {
+              const available = availableVariants.some(
+                guide => guide.slug === slug
+              )
+
+              return (
+                <button
+                  key={slug}
+                  type="button"
+                  className="choking-age-button"
+                  disabled={!available}
+                  onClick={() =>
+                    navigate(`/emergency/${slug}`)
+                  }
+                >
+                  {slug === 'choking'
+                    ? 'Adult or child (1 year and older)'
+                    : 'Baby (under 1 year)'}
+
+                  {!available && ' — Guide unavailable'}
+                </button>
+              )
+            })}
+          </div>
+        </main>
+
+        <Call1122Bar />
+      </div>
+    )
+  }
+
+  // Main emergency picker
   return (
     <div className="panic-page emergency-picker-page">
 
@@ -132,13 +207,13 @@ function EmergencyPicker() {
             <EmergencySection
               title="MEDICAL EMERGENCIES"
               items={medical}
-              navigate={navigate}
+              onSelect={selectEmergency}
             />
 
             <EmergencySection
               title="DISASTERS"
               items={disasters}
-              navigate={navigate}
+              onSelect={selectEmergency}
             />
           </>
         )}
@@ -150,7 +225,7 @@ function EmergencyPicker() {
   )
 }
 
-function EmergencySection({ title, items, navigate }) {
+function EmergencySection({ title, items, onSelect }) {
   if (items.length === 0) return null
 
   return (
@@ -163,9 +238,7 @@ function EmergencySection({ title, items, navigate }) {
             key={item.slug}
             type="button"
             className={`emergency-tile ${item.type}`}
-            onClick={() =>
-              navigate(`/emergency/${item.slug}`)
-            }
+            onClick={() => onSelect(item.slug)}
           >
             <span className="emergency-icon">
               <item.icon size={40} />

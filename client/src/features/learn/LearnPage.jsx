@@ -21,14 +21,9 @@ import {
   HeatwaveArt,
 } from '../../components/guideArt';
 
-import {
-  HouseLine,
-  Fire,
-  CloudRain,
-  Sun,
-} from '@phosphor-icons/react';
 
 import { getGuides } from './guidesApi';
+import { HIDDEN_FROM_LEARN } from './guideVariants';
 
 // One illustration per emergency, keyed by the guide's `icon` field. Medical
 // cards show body "universal signs"; disasters show warning-sign placards, all
@@ -84,8 +79,11 @@ export default function LearnPage() {
 
   if (!guides) return <LoadingPage />;
 
-  const medical = guides.filter((g) => g.category === 'medical');
-  const disasters = guides.filter((g) => g.category === 'natural');
+  // Age-variant guides (e.g. baby choking) are reached from the toggle inside
+  // their main guide, so they are not listed here.
+  const visible = guides.filter((g) => !HIDDEN_FROM_LEARN.has(g.slug));
+  const medical = visible.filter((g) => g.category === 'medical');
+  const disasters = visible.filter((g) => g.category === 'natural');
 
   return (
     <Layout>

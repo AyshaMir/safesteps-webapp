@@ -79,21 +79,88 @@ export default function GuideEditorPage() {
 
   // Switching category resets the section list to that format's keys, keeping
   // any items whose key still exists.
+
   function changeCategory(category) {
-    const template = SECTION_TEMPLATES[category] ?? [];
-    setForm((f) => {
-      const byKey = Object.fromEntries((f.sections ?? []).map((s) => [s.key, s.items]));
-      const sections = template.map((t) => ({ key: t.key, title: t.title, items: byKey[t.key] ?? [] }));
-      return { ...f, category, sections };
-    });
+    setForm((f) => ({
+      ...f,
+      category,
+      sections: f.sections.length > 0
+        ? f.sections
+        : (SECTION_TEMPLATES[category] ?? []).map((section) => ({
+          key: section.key,
+          title: section.title,
+          items: [],
+        })),
+    }));
+
     setErrors((e) => ({ ...e, category: null }));
   }
 
-  const setSectionItems = (key, text) =>
+  function updateSection(key, patch) {
     setForm((f) => ({
       ...f,
-      sections: f.sections.map((s) => (s.key === key ? { ...s, items: text.split('\n') } : s)),
+      sections: f.sections.map((section) =>
+        section.key === key
+          ? { ...section, ...patch }
+          : section
+      ),
     }));
+  }
+
+  function addSection() {
+    setForm((f) => {
+      let number = 1;
+
+      while (
+        f.sections.some(
+          (section) => section.key === `section-${number}`
+        )
+      ) {
+        number++;
+      }
+
+      return {
+        ...f,
+        sections: [
+          ...f.sections,
+          {
+            key: `section-${number}`,
+            title: '',
+            items: [],
+          },
+        ],
+      };
+    });
+  }
+
+  function removeSection(key) {
+    setForm((f) => ({
+      ...f,
+      sections: f.sections.filter(
+        (section) => section.key !== key
+      ),
+    }));
+  }
+
+  function moveSection(index, direction) {
+    setForm((f) => {
+      const target = index + direction;
+
+      if (target < 0 || target >= f.sections.length) {
+        return f;
+      }
+
+      const sections = [...f.sections];
+
+      [sections[index], sections[target]] = [
+        sections[target],
+        sections[index],
+      ];
+
+      return { ...f, sections };
+    });
+  }
+
 
   // Emergency steps ------------------------------------------------------------
   const setSteps = (steps) => setForm((f) => ({ ...f, emergencySteps: steps }));
@@ -187,7 +254,7 @@ export default function GuideEditorPage() {
       icon: form.icon.trim(),
       sections: form.sections.map((s) => ({
         key: s.key,
-        title: s.title,
+        title: s.title.trim(),
         items: s.items.map((i) => i.trim()).filter(Boolean),
       })),
       emergencySteps: form.emergencySteps.map((st) => ({
@@ -280,8 +347,9 @@ export default function GuideEditorPage() {
       if (
         form.sections.length === 0 ||
         form.sections.some(
-          section => !section.items.some(item => item.trim())
-        )
+          section =>
+            !section.title.trim() ||
+            !section.items.some(item => item.trim()))
       ) {
         setFormError(
           'Complete all guide sections before publishing.'
@@ -393,23 +461,94 @@ export default function GuideEditorPage() {
           </fieldset>
 
           {/* Sections */}
+
           <fieldset className="editor__group">
             <legend className="h2">Sections</legend>
-            {!form.category && <p className="muted">Choose a category to set the sections.</p>}
-            {form.sections.map((section) => (
-              <div className="field" key={section.key}>
-                <label className="field__label" htmlFor={`sec-${section.key}`}>{section.title}</label>
-                <textarea
-                  id={`sec-${section.key}`}
-                  className="field__input editor__textarea"
-                  rows={5}
-                  value={section.items.join('\n')}
-                  onChange={(e) => setSectionItems(section.key, e.target.value)}
+
+            <p className="muted">
+              Add and arrange the detailed information shown in Learn.
+            </p>
+
+            {form.sections.map((section, index) => (
+              <div className="step-card" key={section.key}>
+                <div className="step-card__head">
+                  <span className="step-card__num">
+                    Section {index + 1}
+                  </span>
+
+                  <div className="step-card__move">
+                    <button
+                      type="button"
+                      className="text-btn"
+                      onClick={() => moveSection(index, -1)}
+                      disabled={index === 0}
+                      aria-label="Move section up"
+                    >
+                      ↑
+                    </button>
+
+                    <button
+                      type="button"
+                      className="text-btn"
+                      onClick={() => moveSection(index, 1)}
+                      disabled={index === form.sections.length - 1}
+                      aria-label="Move section down"
+                    >
+                      ↓
+                    </button>
+
+                    <button
+                      type="button"
+                      className="text-btn text-btn--danger"
+                      onClick={() => removeSection(section.key)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+
+                <TextField
+                  label="Section title"
+                  value={section.title}
+                  onChange={(e) =>
+                    updateSection(section.key, {
+                      title: e.target.value,
+                    })
+                  }
                 />
-                <p className="field__hint">One bullet per line.</p>
+
+                <div className="field">
+                  <label
+                    className="field__label"
+                    htmlFor={`sec-${section.key}`}
+                  >
+                    Content
+                  </label>
+
+                  <textarea
+                    id={`sec-${section.key}`}
+                    className="field__input editor__textarea"
+                    rows={5}
+                    value={section.items.join('\n')}
+                    onChange={(e) =>
+                      updateSection(section.key, {
+                        items: e.target.value.split('\n'),
+                      })
+                    }
+                  />
+
+                  <p className="field__hint">
+                    One bullet per line.
+                  </p>
+                </div>
               </div>
             ))}
+
+            <Button variant="secondary" onClick={addSection}>
+              Add section
+            </Button>
           </fieldset>
+
 
           {/* Emergency Mode steps */}
           <fieldset className="editor__group">
