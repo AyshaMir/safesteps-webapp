@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import PlaceholderPage from './components/PlaceholderPage';
@@ -13,9 +14,20 @@ import LearnPage from './features/learn/LearnPage';
 import GuidePage from './features/learn/GuidePage';
 import AdminGuidesPage from './features/admin/guides/AdminGuidesPage';
 import GuideEditorPage from './features/admin/guides/GuideEditorPage';
+import { prefetchGuides } from './pwa/prefetchGuides';
 
 // Routes from PLAN.md §5. Placeholders mark screens other people are building.
 export default function App() {
+  // Warm the offline cache once the app is idle (the service worker stores them).
+  useEffect(() => {
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(() => prefetchGuides());
+      return () => cancelIdleCallback(id);
+    }
+    const t = setTimeout(() => prefetchGuides(), 2000);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <AuthProvider>
       <BrowserRouter>
