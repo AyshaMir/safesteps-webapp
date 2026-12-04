@@ -1,18 +1,54 @@
-import { getGuides, getGuide } from '../features/learn/guidesApi';
 
-// After the app loads, quietly fetch every published guide once so the whole
-// set is cached by the service worker for offline use (PLAN.md §9). Best-effort:
-// if we're offline or the server is down, we just try again next load.
+import {
+  getGuides,
+  getGuide,
+} from '../features/learn/guidesApi';
+
 let started = false;
 
 export async function prefetchGuides() {
-  if (started) return;
+  if (
+    started ||
+    !navigator.onLine ||
+    !('serviceWorker' in navigator) ||
+    import.meta.env.DEV
+  ) {
+    return;
+  }
+
   started = true;
+
   try {
+    await navigator.serviceWorker.ready;
+
+    if (!navigator.serviceWorker.controller) {
+      await new Promise(resolve => {
+        navigator.serviceWorker.addEventListener(
+          'controllerchange',
+          resolve,
+          { once: true }
+        );
+      });
+    }
+
     const { guides } = await getGuides();
-    await Promise.all(guides.map((g) => getGuide(g.slug).catch(() => {})));
+
+    const results = await Promise.allSettled(
+      guides.map(guide => getGuide(guide.slug))
+    );
+
+    const failed = results.filter(
+      result => result.status === 'rejected'
+    ).length;
+
+    console.info(
+      `SafeSteps offline guides: ${guides.length - failed}/${guides.length} fetched`
+    );
+
+    if (failed > 0) {
+      started = false;
+    }
   } catch {
-    // Offline or server unavailable: nothing to warm yet.
     started = false;
   }
 }
