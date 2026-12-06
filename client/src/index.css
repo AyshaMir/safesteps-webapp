@@ -887,12 +887,17 @@ p {
    ============================================================ */
 
 .emergency-step-page {
-  padding-bottom: 86px;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 0;
 }
 
 .emergency-step-page .panic-header {
   position: relative;
   justify-content: flex-start;
+  flex-shrink: 0;
 }
 
 .progress-dots {
@@ -915,6 +920,27 @@ p {
   background: var(--teal);
 }
 
+.emergency-step-counter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--teal);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emergency-step-image {
+  width: 100%;
+  max-width: 360px;
+  max-height: 32vh;
+  object-fit: contain;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.emergency-step-image[hidden] {
+  display: none;
+}
 .step-content {
   width: min(100%, 560px);
   margin: 0 auto;
@@ -981,7 +1007,38 @@ p {
 }
 
 .emergency-step-page .call-1122-bar {
-  bottom: 0;
+  position: static;
+  flex-shrink: 0;
+}
+
+.emergency-step-page .step-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.emergency-step-page .step-content > * {
+  flex-shrink: 0;
+}
+
+@media (max-height: 640px) {
+  .emergency-step-page .step-content {
+    padding-block: 12px 20px;
+  }
+
+  .emergency-step-page .emergency-step-image {
+    max-height: 18vh;
+    margin-bottom: 12px;
+  }
+
+  .emergency-step-page .step-content h1 {
+    font-size: clamp(24px, 7vw, 30px);
+    margin-bottom: 16px;
+  }
+
+  .emergency-step-page .step-button {
+    min-height: 64px;
+  }
 }
 
 /* ============================================================

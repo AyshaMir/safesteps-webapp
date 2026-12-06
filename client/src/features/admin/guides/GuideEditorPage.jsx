@@ -649,6 +649,17 @@ function StepCard({ step, index, total, onChange, onMove, onRemove }) {
         </div>
       </div>
 
+      <div className="field">
+        <label className="field__label" htmlFor={`step-image-${index}`}>Illustration path</label>
+        <input
+          id={`step-image-${index}`}
+          className="field__input"
+          value={step.image}
+          placeholder="/images/emergency/example.webp"
+          onChange={(e) => onChange({ image: e.target.value.trim() })}
+        />
+      </div>
+
       {isQuestion && (
         <div className="step-card__jumps">
           <JumpSelect label="If YES go to" value={step.yes} total={total} onChange={(v) => onChange({ yes: v })} />

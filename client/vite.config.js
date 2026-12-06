@@ -3,8 +3,8 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // Offline support (PLAN.md §9). A service worker precaches the app shell so the
-// site opens with no internet, and caches the guides API (stale-while-revalidate)
-// so opened guides work offline. No install prompt: it's a normal browser tab.
+// site opens with no internet, and caches the guides API (NetworkFirst)
+// so cached guides work offline. No install prompt: it's a normal browser tab.
 // The service worker only runs in a production build (`npm run build` +
 // `npm run preview`), never in `npm run dev`.
 export default defineConfig({
@@ -30,7 +30,7 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,webp}'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) =>

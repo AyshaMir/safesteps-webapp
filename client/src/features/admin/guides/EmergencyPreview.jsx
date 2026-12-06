@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowClockwise } from '@phosphor-icons/react'
+import StepIllustration from '../../emergency/StepIllustration'
 
 export default function EmergencyPreview({ steps, onClose }) {
   const [currentStep, setCurrentStep] = useState(0)
@@ -134,6 +135,7 @@ export default function EmergencyPreview({ steps, onClose }) {
                 Step {currentStep + 1} of {steps.length}
               </p>
 
+              <StepIllustration src={step.image} />
               <h1>{step.text || 'Empty instruction'}</h1>
 
               {error && (

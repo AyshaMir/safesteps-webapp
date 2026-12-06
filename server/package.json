@@ -8,7 +8,10 @@
     "dev": "nodemon server.js",
     "seed:admin": "node seed/seedAdmin.js",
     "seed:checklist": "node seed/seedChecklist.js",
-    "seed:guides": "node seed/seedGuides.js"
+    "seed:guides": "node seed/seedGuides.js",
+    "sync:disaster-steps": "node seed/syncDisasterSteps.js",
+    "sync:medical-steps": "node seed/syncDisasterSteps.js --scope=medical",
+    "sync:emergency-steps": "node seed/syncDisasterSteps.js --scope=all"
   },
   "keywords": [],
   "author": "",

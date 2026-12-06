@@ -1,0 +1,68 @@
+{
+  "severe-bleeding": [
+    {
+      "section": "stepByStep",
+      "index": 4,
+      "before": "If blood soaks through, do not remove the first layer. Put more cloth on top and keep pressing.",
+      "after": "If blood soaks through, leave the original dressing in place and maintain firm pressure."
+    },
+    {
+      "section": "advancedControl",
+      "index": 0,
+      "before": "This part is for learning, not for an emergency. A tourniquet is a tight band that stops blood flow to a limb.",
+      "after": "A tourniquet can control life-threatening bleeding from an arm or leg."
+    }
+  ],
+  "burns": [
+    {
+      "section": "whatToDo",
+      "index": 4,
+      "before": "After cooling, cover the burn loosely with cling film or a clean, non-fluffy dressing. Lay the cling film along the burn rather than wrapping it tightly around.",
+      "after": "After cooling a thermal burn, lay cling film loosely along it. Keep film off the face and avoid wrapping it around a limb."
+    },
+    {
+      "section": "whatToDo",
+      "index": 5,
+      "before": "Chemical burns: brush off any dry powder, then rinse with plenty of running water for at least 20 minutes and remove clothing the chemical touched. Protect your own skin.",
+      "after": "Chemical burns: call 1122, protect your skin, remove contaminated clothing that is not stuck, and brush off dry powder. Rinse with cool or lukewarm running water for about an hour or as directed by 1122."
+    },
+    {
+      "section": "whatToDo",
+      "index": 6,
+      "before": "If there is no running water, use a clean cool compress or cold drinks or milk until you can reach water.",
+      "after": "For a thermal burn without running water, use cool bottled water or a clean, cool, wet towel."
+    }
+  ],
+  "choking-baby": [
+    {
+      "section": "whatToDo",
+      "index": 1,
+      "before": "If the baby cannot cough, cry or breathe, shout for someone to call 1122 while you start.",
+      "after": "For severe choking, send someone to call 1122. If alone with a phone, put it on speaker while giving care."
+    },
+    {
+      "section": "whatToDo",
+      "index": 9,
+      "before": "Place two fingers in the middle of the chest, just below the nipple line, and push sharply down up to 5 times.",
+      "after": "Use the heel of one hand on the lower half of the breastbone to give up to 5 quick chest thrusts."
+    },
+    {
+      "section": "whatToDo",
+      "index": 11,
+      "before": "If it has not cleared, call 1122, and take the baby with you to make the call.",
+      "after": "If alone without a phone and the baby becomes unresponsive, give about 2 minutes of CPR before leaving briefly to call 1122."
+    },
+    {
+      "section": "whatToDo",
+      "index": 12,
+      "before": "If the baby becomes unresponsive, lay them on a firm flat surface, call 1122, and start baby CPR as you were trained.",
+      "after": "If the baby becomes unresponsive, put them on a firm, flat surface and start infant CPR with compressions. Use a phone on speaker or send someone to call 1122 if needed."
+    },
+    {
+      "section": "whenToSeekHelp",
+      "index": 1,
+      "before": "Call 1122 if the baby still cannot cough or breathe after back blows and chest thrusts.",
+      "after": "Call 1122 as soon as you recognize severe choking. Use speaker if alone with a phone."
+    }
+  ]
+}

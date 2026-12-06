@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import Call1122Bar from '../../components/Call1122Bar'
 import { ArrowLeft } from '@phosphor-icons/react'
 import { getGuide } from '../learn/guidesApi'
+import StepIllustration from './StepIllustration'
 
 function EmergencySteps() {
   const { slug } = useParams()
@@ -113,20 +114,13 @@ function EmergencyFlow({ slug }) {
         </button>
 
         {!loading && !error && (
-          <div className="progress-dots">
-            {steps.map((_, index) => (
-              <span
-                key={index}
-                className={
-                  index === currentStep ? 'active' : ''
-                }
-              />
-            ))}
-          </div>
+          <span className="emergency-step-counter">
+            Step {history.length + 1}
+          </span>
         )}
       </header>
 
-      <main className="step-content">
+      <main key={currentStep} className="step-content">
         {loading ? (
           <p role="status">Loading emergency guidance...</p>
         ) : error || !step ? (
@@ -155,6 +149,8 @@ function EmergencyFlow({ slug }) {
           </>
         ) : (
           <>
+            <StepIllustration src={step.image} />
+
             <h1>{step.text}</h1>
 
             {step.type === 'question' ? (

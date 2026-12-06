@@ -135,42 +135,186 @@
     ],
     "emergencySteps": [
       {
-        "type": "instruction",
-        "text": "Drop to the ground now."
-      },
-      {
-        "type": "instruction",
-        "text": "Cover your head and neck."
-      },
-      {
-        "type": "instruction",
-        "text": "Sturdy table nearby? Get under it."
-      },
-      {
-        "type": "instruction",
-        "text": "Hold on until shaking stops."
-      },
-      {
-        "type": "instruction",
-        "text": "Outside? Stay away from buildings."
+        "type": "question",
+        "text": "Is the ground shaking now?",
+        "image": "/images/emergency/eq-shaking-now.webp",
+        "yes": 1,
+        "no": 17
       },
       {
         "type": "question",
-        "text": "Has the shaking stopped?",
-        "yes": 6,
+        "text": "Are you inside a building?",
+        "image": "/images/emergency/eq-inside-or-outside.webp",
+        "yes": 2,
+        "no": 10
+      },
+      {
+        "type": "question",
+        "text": "Are you in bed?",
+        "image": "/images/emergency/eq-in-bed.webp",
+        "yes": 8,
         "no": 3
       },
       {
         "type": "instruction",
-        "text": "Check yourself and others for injuries."
+        "text": "Drop to your hands and knees. Stay inside.",
+        "image": "/images/emergency/eq-drop.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Leave damaged buildings by the stairs."
+        "text": "Take cover under a nearby sturdy table. If there is none, crawl to an inside wall away from windows.",
+        "image": "/images/emergency/eq-crawl-to-cover.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Expect aftershocks. Drop, cover, hold on."
+        "text": "Cover your head and neck with your arms.",
+        "image": "/images/emergency/eq-cover-hold-on.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Stay low, away from windows. Hold on.",
+        "image": "/images/emergency/eq-cover-hold-on.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has the shaking stopped?",
+        "image": "/images/emergency/eq-shaking-stopped.webp",
+        "yes": 17,
+        "no": 6
+      },
+      {
+        "type": "instruction",
+        "text": "Stay in bed. Protect your head and neck with a pillow.",
+        "image": "/images/emergency/eq-in-bed.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has the shaking stopped?",
+        "image": "/images/emergency/eq-shaking-stopped.webp",
+        "yes": 17,
+        "no": 8
+      },
+      {
+        "type": "question",
+        "text": "Are you in a vehicle?",
+        "image": "/images/emergency/eq-driving.webp",
+        "yes": 11,
+        "no": 14
+      },
+      {
+        "type": "instruction",
+        "text": "Slow down and stop away from bridges and power lines.",
+        "image": "/images/emergency/eq-car-stopped.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Stay inside the vehicle until shaking stops.",
+        "image": "/images/emergency/eq-car-stopped.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has the shaking stopped?",
+        "image": "/images/emergency/eq-shaking-stopped.webp",
+        "yes": 17,
+        "no": 12
+      },
+      {
+        "type": "instruction",
+        "text": "Move to open ground away from buildings, trees and wires.",
+        "image": "/images/emergency/eq-open-ground.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Drop, cover your head and neck, and hold on.",
+        "image": "/images/emergency/eq-outside-drop.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has the shaking stopped?",
+        "image": "/images/emergency/eq-shaking-stopped.webp",
+        "yes": 17,
+        "no": 15
+      },
+      {
+        "type": "question",
+        "text": "Are you near the coast after strong or prolonged shaking?",
+        "image": "/images/emergency/eq-coast-high-ground.webp",
+        "yes": 18,
+        "no": 19
+      },
+      {
+        "type": "instruction",
+        "text": "Move to higher ground now. Stay there until officials say it is safe to return.",
+        "image": "/images/emergency/eq-coast-high-ground.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Check for injuries. Call 1122 for serious injuries.",
+        "image": "/images/emergency/eq-check-injuries.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Are you still inside a damaged building or a building where you smell gas?",
+        "image": "/images/emergency/eq-cracked-building-gas.webp",
+        "yes": 21,
+        "no": 25
+      },
+      {
+        "type": "instruction",
+        "text": "If the exit is safe, leave by stairs. If you smell gas, avoid flames and switches.",
+        "image": "/images/emergency/eq-leave-by-stairs.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Have you made it outside safely?",
+        "image": "/images/emergency/eq-stay-outside.webp",
+        "yes": 24,
+        "no": 23
+      },
+      {
+        "type": "question",
+        "text": "If you cannot leave safely, call 1122 and give your location. Avoid flames and switches if you smell gas. If trapped, protect yourself from dust and signal by tapping or using a whistle. Have you reached the outside safely?",
+        "image": "",
+        "yes": 24,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Stay outside. Do not re-enter an unsafe building.",
+        "image": "/images/emergency/eq-stay-outside.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Expect aftershocks. Drop, cover and hold on.",
+        "image": "/images/emergency/eq-aftershock.webp",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -298,44 +442,116 @@
     ],
     "emergencySteps": [
       {
-        "type": "instruction",
-        "text": "Get out now. Leave everything."
+        "type": "question",
+        "text": "Are your clothes on fire?",
+        "image": "/images/emergency/fire-clothes-on-fire.webp",
+        "yes": 1,
+        "no": 2
       },
       {
         "type": "instruction",
-        "text": "Stay low. Crawl under the smoke."
-      },
-      {
-        "type": "instruction",
-        "text": "Clothes on fire? Stop, drop, roll."
+        "text": "Stop, drop, cover your face and roll.",
+        "image": "/images/emergency/fire-clothes-on-fire.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "question",
-        "text": "Is the door hot? Use back of hand.",
-        "yes": 6,
-        "no": 4
+        "text": "Are you still inside the building?",
+        "image": "/images/emergency/fire-outside-or-inside.webp",
+        "yes": 3,
+        "no": 14
       },
       {
         "type": "instruction",
-        "text": "Open slowly. Use stairs, never lifts."
+        "text": "Get out. Leave everything behind.",
+        "image": "/images/emergency/fire-get-out.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Crawl low beneath the smoke.",
+        "image": "/images/emergency/fire-crawl-low.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is the door hot or is smoke coming through it? Check with the back of your hand.",
+        "image": "/images/emergency/fire-hot-door.webp",
+        "yes": 8,
+        "no": 6
+      },
+      {
+        "type": "instruction",
+        "text": "Open carefully. Use stairs, never lifts.",
+        "image": "/images/emergency/fire-open-door-stairs.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "question",
         "text": "Are you out of the building?",
-        "yes": 8,
-        "no": 4
+        "image": "/images/emergency/fire-outside-or-inside.webp",
+        "yes": 14,
+        "no": 8
+      },
+      {
+        "type": "question",
+        "text": "Can you safely use another exit?",
+        "image": "",
+        "yes": 4,
+        "no": 9
       },
       {
         "type": "instruction",
-        "text": "Keep the door shut. Block gaps with cloth."
+        "text": "Close the door. Call 1122 now. Tell rescuers where you are trapped.",
+        "image": "/images/emergency/fire-seal-door.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Go to a window. Wave a cloth."
+        "text": "Block smoke coming in under the door.",
+        "image": "/images/emergency/fire-seal-door.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Call 1122 or 16. Give your address."
+        "text": "Signal from a window with a cloth.",
+        "image": "/images/emergency/fire-window-wave.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Have you reached safety outside?",
+        "image": "/images/emergency/fire-outside-or-inside.webp",
+        "yes": 14,
+        "no": 13
+      },
+      {
+        "type": "question",
+        "text": "Stay low in the room with the door closed. Keep signalling from the window and follow 1122 instructions while you wait for firefighters. Have firefighters helped you outside?",
+        "image": "/images/emergency/fire-window-wave.webp",
+        "yes": 14,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "From outside, call 1122. Give your location. Use 16 where available.",
+        "image": "/images/emergency/fire-call-1122.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Wait outside for firefighters. Never go back inside.",
+        "image": "/images/emergency/fire-never-go-back.webp",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -440,36 +656,116 @@
     ],
     "emergencySteps": [
       {
-        "type": "instruction",
-        "text": "Move to higher ground now."
-      },
-      {
-        "type": "instruction",
-        "text": "Never walk or drive through floodwater."
-      },
-      {
         "type": "question",
-        "text": "Are you trapped by moving water?",
-        "yes": 5,
-        "no": 3
-      },
-      {
-        "type": "instruction",
-        "text": "Stay away from rivers, drains, power lines."
+        "text": "Are you in a vehicle?",
+        "image": "/images/emergency/flood-car-at-flooded-road.webp",
+        "yes": 6,
+        "no": 1
       },
       {
         "type": "question",
         "text": "Is everyone on high, dry ground?",
+        "image": "/images/emergency/flood-everyone-safe.webp",
         "yes": null,
-        "no": 0
+        "no": 2
+      },
+      {
+        "type": "question",
+        "text": "Are you trapped by moving water?",
+        "image": "/images/emergency/flood-trapped-by-water.webp",
+        "yes": 9,
+        "no": 3
       },
       {
         "type": "instruction",
-        "text": "Go to the highest point. Stay there."
+        "text": "Move to higher ground by a dry route. Never walk through floodwater.",
+        "image": "/images/emergency/flood-higher-ground.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Call 1122. Do not enter the water."
+        "text": "Stay away from rivers, drains and power lines.",
+        "image": "/images/emergency/flood-pole-wires.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is everyone on high, dry ground now?",
+        "image": "/images/emergency/flood-everyone-safe.webp",
+        "yes": null,
+        "no": 2
+      },
+      {
+        "type": "question",
+        "text": "Is your vehicle trapped by moving floodwater?",
+        "image": "/images/emergency/flood-car-stuck.webp",
+        "yes": 11,
+        "no": 7
+      },
+      {
+        "type": "instruction",
+        "text": "If floodwater blocks the road, turn around safely. Never drive through floodwater.",
+        "image": "/images/emergency/flood-car-at-flooded-road.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can you park safely and step onto a dry route to higher ground?",
+        "image": "/images/emergency/flood-everyone-safe.webp",
+        "yes": 3,
+        "no": 15
+      },
+      {
+        "type": "instruction",
+        "text": "Reach the highest safe point without entering floodwater. If trapped or injured, call 1122 now.",
+        "image": "/images/emergency/flood-highest-point.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Do you need rescue or urgent help?",
+        "image": "/images/emergency/flood-call-1122.webp",
+        "yes": 14,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Call 1122 now. Stay inside the vehicle unless water starts rising inside.",
+        "image": "/images/emergency/flood-car-stuck.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is water rising inside the vehicle?",
+        "image": "/images/emergency/flood-car-stuck.webp",
+        "yes": 13,
+        "no": 15
+      },
+      {
+        "type": "instruction",
+        "text": "Climb onto the vehicle roof. Stay there and signal for rescue.",
+        "image": "/images/emergency/flood-car-roof.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Call 1122 if you need rescue and have not called. Are you still inside a stranded vehicle?",
+        "image": "/images/emergency/flood-car-stuck.webp",
+        "yes": 15,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "If you can drive safely, stay on dry roads toward higher ground. If trapped by floodwater, call 1122, stay inside, and watch the water level. If water starts rising inside, climb onto the roof and signal for rescue.",
+        "image": "",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -583,36 +879,53 @@
     ],
     "emergencySteps": [
       {
-        "type": "instruction",
-        "text": "Move to a cool, shaded place."
-      },
-      {
         "type": "question",
-        "text": "Confused, or hard to wake?",
+        "text": "Are they confused, hard to wake, or unresponsive?",
+        "image": "/images/emergency/heat-confused.webp",
         "yes": 5,
-        "no": 2
+        "no": 1
       },
       {
         "type": "instruction",
-        "text": "Loosen clothes. Cool with wet cloths."
+        "text": "Move to a cool, shaded place.",
+        "image": "/images/emergency/heat-move-to-shade.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Give small sips of water."
+        "text": "Loosen clothing. Cool with wet cloths.",
+        "image": "/images/emergency/heat-cool-with-wet-cloths.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Offer small sips of water only if they are fully alert and can swallow safely.",
+        "image": "/images/emergency/heat-small-sips.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "question",
         "text": "Are they getting better?",
-        "yes": null,
+        "image": "/images/emergency/heat-getting-better.webp",
+        "yes": 6,
         "no": 5
       },
       {
         "type": "instruction",
-        "text": "Call 1122 now. Stay with them."
+        "text": "Call 1122 now. Start CPR if they are unresponsive and not breathing normally. Otherwise cool them immediately. Give no drinks.",
+        "image": "/images/emergency/heat-call-1122.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Keep cooling: wet cloths, water spray, fan."
+        "text": "If breathing normally, keep cooling with wet cloths or water spray. Stay with them. If giving CPR, continue until normal breathing returns or help takes over.",
+        "image": "/images/emergency/heat-cool-with-wet-cloths.webp",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -671,7 +984,7 @@
           "Call 1122, or get someone else to call.",
           "Find the wound and remove clothing or dirt over it. Deal with the worst bleeding first. Do not clean or probe it.",
           "Cover the wound with a clean cloth and press hard, straight down, with the heel of your hand. Keep pressing.",
-          "If blood soaks through, do not remove the first layer. Put more cloth on top and keep pressing.",
+          "If blood soaks through, leave the original dressing in place and maintain firm pressure.",
           "When the bleeding stops, hold a bandage firmly in place. Check the hand or foot beyond it is warm and has feeling.",
           "If it bleeds again, press again. Do not take the bandage off.",
           "Lay the person down and keep them warm. If you can, raise the wounded part above heart level.",
@@ -684,7 +997,7 @@
         "key": "advancedControl",
         "title": "Tourniquets (for trained people)",
         "items": [
-          "This part is for learning, not for an emergency. A tourniquet is a tight band that stops blood flow to a limb.",
+          "A tourniquet can control life-threatening bleeding from an arm or leg.",
           "Use one only if you are trained and have a proper commercial tourniquet, not an improvised scarf or belt.",
           "Place it 5–8 cm above the wound, between the wound and the heart, and tighten until the bleeding stops.",
           "A tourniquet is painful. Note the time you put it on and tell the ambulance crew.",
@@ -695,33 +1008,66 @@
     "emergencySteps": [
       {
         "type": "instruction",
-        "text": "Call 1122. Put phone on speaker."
-      },
-      {
-        "type": "instruction",
-        "text": "Press hard on the wound with cloth."
-      },
-      {
-        "type": "instruction",
-        "text": "Keep pressing. Do not lift to check."
+        "text": "Call 1122 on speaker or ask someone to call. Control the bleeding right away.",
+        "image": "/images/emergency/bleeding-step-02.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "question",
-        "text": "Is blood soaking through the cloth?",
+        "text": "Is an object stuck in the wound?",
+        "image": "",
+        "yes": 6,
+        "no": 2
+      },
+      {
+        "type": "instruction",
+        "text": "Press firmly on the wound with a clean cloth. Keep steady pressure without lifting it to check.",
+        "image": "/images/emergency/bleeding-step-03.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is heavy bleeding from an arm or leg continuing?",
+        "image": "/images/emergency/bleeding-step-01.webp",
         "yes": 4,
         "no": 5
       },
       {
         "type": "instruction",
-        "text": "Add more cloth on top. Press harder."
+        "text": "If trained, use a commercial tourniquet 5 to 8 cm above the wound, away from joints. Never loosen it. If unavailable or untrained, keep pressing.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has the bleeding stopped?",
+        "image": "",
+        "yes": 7,
+        "no": 8
       },
       {
         "type": "instruction",
-        "text": "Keep pressing until help arrives."
+        "text": "Keep firm pressure around the embedded object until emergency help takes over. Leave it in place. For life-threatening limb bleeding, follow 1122 instructions.",
+        "image": "",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Lay them down. Keep them warm."
+        "text": "Keep them warm and stay with them until help arrives.",
+        "image": "/images/emergency/bleeding-step-07.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "If bleeding continues, keep firm pressure until help takes over. Press around any embedded object. Keep the original dressing in place and never loosen an applied tourniquet.",
+        "image": "",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -779,9 +1125,9 @@
           "Cool the burn straight away under clean, cool or lukewarm running water for 20 minutes. The sooner you start, the better. Red Cross guidance ranges from 10 to 20 minutes, and 20 is the safe target.",
           "While cooling, gently remove rings, watches and tight clothing near the burn before it swells. Leave anything that is stuck to the skin.",
           "Keep the rest of the person warm, especially with large burns or children, so they do not get cold while you cool the burn.",
-          "After cooling, cover the burn loosely with cling film or a clean, non-fluffy dressing. Lay the cling film along the burn rather than wrapping it tightly around.",
-          "Chemical burns: brush off any dry powder, then rinse with plenty of running water for at least 20 minutes and remove clothing the chemical touched. Protect your own skin.",
-          "If there is no running water, use a clean cool compress or cold drinks or milk until you can reach water.",
+          "After cooling a thermal burn, lay cling film loosely along it. Keep film off the face and avoid wrapping it around a limb.",
+          "Chemical burns: call 1122, protect your skin, remove contaminated clothing that is not stuck, and brush off dry powder. Rinse with cool or lukewarm running water for about an hour or as directed by 1122.",
+          "For a thermal burn without running water, use cool bottled water or a clean, cool, wet towel.",
           "A painkiller such as paracetamol can help with the pain, if the person can take it safely."
         ]
       },
@@ -833,34 +1179,137 @@
     ],
     "emergencySteps": [
       {
-        "type": "instruction",
-        "text": "Move away from the heat source."
+        "type": "question",
+        "text": "Was the burn caused by electricity?",
+        "image": "/images/emergency/burn-step-08.webp",
+        "yes": 1,
+        "no": 3
       },
       {
         "type": "instruction",
-        "text": "Cool under running water, 20 minutes."
-      },
-      {
-        "type": "instruction",
-        "text": "While cooling, remove rings and tight items."
+        "text": "Call 1122. Turn off power only if safe. Stay away from live wires and do not touch the person while power is on.",
+        "image": "/images/emergency/burn-step-08.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "question",
-        "text": "Is it large, deep, or on face?",
-        "yes": 4,
-        "no": 5
+        "text": "Is the power off and the scene safe to approach?",
+        "image": "",
+        "yes": 16,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Was the burn caused by a chemical?",
+        "image": "/images/emergency/burn-step-06.webp",
+        "yes": 12,
+        "no": 4
       },
       {
         "type": "instruction",
-        "text": "Call 1122. Keep cooling until help comes."
+        "text": "Move away from the heat source.",
+        "image": "/images/emergency/burn-step-01.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is the burn large, deep, on the face or genitals, or is breathing affected?",
+        "image": "",
+        "yes": 6,
+        "no": 7
       },
       {
         "type": "instruction",
-        "text": "Cover loosely with cling film or clean cloth."
+        "text": "Call 1122 now. Begin cooling the burn while help is on the way.",
+        "image": "/images/emergency/burn-step-02.webp",
+        "yes": null,
+        "no": null
       },
       {
         "type": "instruction",
-        "text": "Do not burst blisters or use creams."
+        "text": "Cool the burn under cool running water for 20 minutes. Avoid ice.",
+        "image": "/images/emergency/burn-step-02.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Remove nearby jewellery and loose clothing while cooling. Leave anything stuck to the burn in place.",
+        "image": "/images/emergency/burn-step-03.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Keep the rest of the person warm while cooling the burn.",
+        "image": "/images/emergency/burn-step-04.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "After cooling, lay cling film lengthwise over the burn. Keep it off the face and avoid wrapping it around a limb.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is the person a baby or child?",
+        "image": "",
+        "yes": 18,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Call 1122. Protect yourself with gloves if available. Carefully remove contaminated clothing that is not stuck.",
+        "image": "/images/emergency/burn-step-06.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "If a dry chemical is on the skin, brush it off carefully before rinsing.",
+        "image": "/images/emergency/burn-step-06.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Rinse immediately with plenty of cool or lukewarm running water for about an hour or as directed by 1122. Leave the burn uncovered.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Has emergency help taken over?",
+        "image": "",
+        "yes": null,
+        "no": 14
+      },
+      {
+        "type": "instruction",
+        "text": "If unresponsive and not breathing normally, start CPR and keep going until normal breathing returns or help takes over. If breathing normally, cool the burn and follow 1122 guidance.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Are they breathing normally now?",
+        "image": "/images/emergency/fainting-step-05.webp",
+        "yes": null,
+        "no": 16
+      },
+      {
+        "type": "instruction",
+        "text": "Get medical advice for a burn on a baby or child.",
+        "image": "",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -994,43 +1443,108 @@
     "emergencySteps": [
       {
         "type": "question",
-        "text": "Can they cough, talk, or cry?",
+        "text": "Are they awake and responsive?",
+        "image": "/images/emergency/choking-adult-step-01.webp",
         "yes": 1,
-        "no": 2
+        "no": 14
       },
       {
         "type": "question",
-        "text": "Let them cough. Did it clear?",
+        "text": "Can they cough forcefully, speak or breathe normally?",
+        "image": "/images/emergency/choking-adult-step-02.webp",
+        "yes": 2,
+        "no": 4
+      },
+      {
+        "type": "instruction",
+        "text": "Encourage coughing if they are coughing. Stay with them and watch their breathing. If they can no longer cough effectively, speak or breathe normally, act immediately.",
+        "image": "/images/emergency/choking-adult-step-02.webp",
         "yes": null,
-        "no": 2
-      },
-      {
-        "type": "instruction",
-        "text": "Shout for someone to call 1122."
-      },
-      {
-        "type": "instruction",
-        "text": "Give 5 back blows between shoulder blades."
-      },
-      {
-        "type": "instruction",
-        "text": "Give 5 thrusts: fist above belly button."
+        "no": null
       },
       {
         "type": "question",
-        "text": "Did the object come out?",
+        "text": "Is the obstruction cleared or are they still coughing effectively?",
+        "image": "/images/emergency/choking-adult-step-02.webp",
         "yes": null,
-        "no": 6
-      },
-      {
-        "type": "question",
-        "text": "Are they unresponsive?",
-        "yes": 7,
-        "no": 3
+        "no": 4
       },
       {
         "type": "instruction",
-        "text": "Lay them down. Start CPR if trained."
+        "text": "Send someone to call 1122. If alone, call on speaker while you help.",
+        "image": "/images/emergency/choking-adult-step-03.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Are they still responsive?",
+        "image": "/images/emergency/choking-adult-step-01.webp",
+        "yes": 6,
+        "no": 14
+      },
+      {
+        "type": "instruction",
+        "text": "Support their chest and lean them forward. Give up to 5 firm blows between the shoulder blades.",
+        "image": "/images/emergency/choking-adult-step-04.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can they now breathe freely, speak or cough effectively?",
+        "image": "/images/emergency/choking-adult-step-02.webp",
+        "yes": 2,
+        "no": 8
+      },
+      {
+        "type": "question",
+        "text": "Are they still responsive?",
+        "image": "/images/emergency/choking-adult-step-01.webp",
+        "yes": 9,
+        "no": 14
+      },
+      {
+        "type": "question",
+        "text": "Are they pregnant, or can you not safely reach around their abdomen?",
+        "image": "",
+        "yes": 12,
+        "no": 10
+      },
+      {
+        "type": "instruction",
+        "text": "Give up to 5 quick inward and upward thrusts with your fist just above the belly button.",
+        "image": "/images/emergency/choking-adult-step-05.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can they now breathe freely, speak or cough effectively?",
+        "image": "/images/emergency/choking-adult-step-02.webp",
+        "yes": 2,
+        "no": 5
+      },
+      {
+        "type": "instruction",
+        "text": "Give up to 5 quick inward chest thrusts with your fist on the centre of their breastbone.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can they now breathe freely, speak or cough effectively?",
+        "image": "/images/emergency/choking-adult-step-02.webp",
+        "yes": 2,
+        "no": 5
+      },
+      {
+        "type": "instruction",
+        "text": "Lower them onto a firm, flat surface. Call 1122 if needed. Start CPR with compressions. Before breaths, remove only a visible object. Continue CPR until normal breathing returns or help takes over.",
+        "image": "",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -1163,37 +1677,87 @@
     "emergencySteps": [
       {
         "type": "question",
-        "text": "Are they breathing?",
-        "yes": 1,
-        "no": 5
-      },
-      {
-        "type": "instruction",
-        "text": "Lay them flat. Raise legs 30 cm."
-      },
-      {
-        "type": "instruction",
-        "text": "Loosen tight clothing. Give fresh air."
-      },
-      {
-        "type": "question",
-        "text": "Are they waking up?",
-        "yes": 4,
-        "no": 5
-      },
-      {
-        "type": "question",
-        "text": "Sit up slowly. Feel better now?",
-        "yes": null,
+        "text": "Are you the one feeling faint, and still awake?",
+        "image": "/images/emergency/fainting-step-01.webp",
+        "yes": 10,
         "no": 1
       },
       {
-        "type": "instruction",
-        "text": "Call 1122 now. Stay with them."
+        "type": "question",
+        "text": "Check responsiveness and breathing. Are they breathing normally?",
+        "image": "/images/emergency/fainting-step-05.webp",
+        "yes": 2,
+        "no": 9
+      },
+      {
+        "type": "question",
+        "text": "Are they awake and responding?",
+        "image": "/images/emergency/fainting-step-05.webp",
+        "yes": 3,
+        "no": 7
       },
       {
         "type": "instruction",
-        "text": "Not breathing? Start CPR if trained."
+        "text": "Let them rest lying down. Raise their legs only if there is no injury. In later pregnancy, help them lie on their side.",
+        "image": "/images/emergency/fainting-step-03.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Are they fully recovered, with no serious injury, chest pain, or trouble speaking or moving?",
+        "image": "",
+        "yes": 5,
+        "no": 7
+      },
+      {
+        "type": "instruction",
+        "text": "Once fully alert and feeling better, sit up slowly. Get medical advice if you fainted.",
+        "image": "/images/emergency/fainting-step-06.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Are they feeling faint again?",
+        "image": "",
+        "yes": 3,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Call 1122. If unresponsive but breathing normally, turn them onto their side unless you suspect a head, neck or spine injury. Keep checking breathing until help takes over.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Keep watching their breathing. Are they breathing normally?",
+        "image": "/images/emergency/fainting-step-05.webp",
+        "yes": null,
+        "no": 9
+      },
+      {
+        "type": "question",
+        "text": "Call 1122. If unresponsive and not breathing normally, start CPR. Continue until normal breathing returns or help takes over. Are they now breathing normally but still unresponsive?",
+        "image": "",
+        "yes": 7,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Lie flat and raise your legs if you can. If you cannot lie down, sit with your head lowered between your knees.",
+        "image": "/images/emergency/fainting-step-02.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Stay lying down until you feel fully better, then sit up slowly. Get medical advice if you fainted. Call 1122 for chest pain, trouble speaking or moving, or if you faint and do not fully recover.",
+        "image": "/images/emergency/fainting-step-02.webp",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [
@@ -1253,7 +1817,7 @@
         "title": "What to do",
         "items": [
           "If the baby is coughing strongly or crying, let them cough. Stay close and watch.",
-          "If the baby cannot cough, cry or breathe, shout for someone to call 1122 while you start.",
+          "For severe choking, send someone to call 1122. If alone with a phone, put it on speaker while giving care.",
           "Sit down and lay the baby face down along your forearm, resting on your thigh.",
           "Support the head and jaw with your hand, and keep the head lower than the body.",
           "Give up to 5 firm back blows between the shoulder blades with the heel of your hand.",
@@ -1261,10 +1825,10 @@
           "If you can see the object, take it out. If you cannot see it, do not put fingers in the mouth.",
           "If back blows do not work, turn the baby face up along your forearm on your thigh.",
           "Support the head and neck, keeping the head lower than the chest.",
-          "Place two fingers in the middle of the chest, just below the nipple line, and push sharply down up to 5 times.",
+          "Use the heel of one hand on the lower half of the breastbone to give up to 5 quick chest thrusts.",
           "Keep repeating 5 back blows and 5 chest thrusts until it clears, the baby breathes, help arrives, or the baby goes limp.",
-          "If it has not cleared, call 1122, and take the baby with you to make the call.",
-          "If the baby becomes unresponsive, lay them on a firm flat surface, call 1122, and start baby CPR as you were trained.",
+          "If alone without a phone and the baby becomes unresponsive, give about 2 minutes of CPR before leaving briefly to call 1122.",
+          "If the baby becomes unresponsive, put them on a firm, flat surface and start infant CPR with compressions. Use a phone on speaker or send someone to call 1122 if needed.",
           "Each time you open the mouth during CPR, look inside and remove an object only if you can see it.",
           "Even if the object comes out, the baby must still be checked by a doctor."
         ]
@@ -1286,7 +1850,7 @@
         "title": "When to call 1122",
         "items": [
           "Call 1122 straight away if the baby is unconscious or unresponsive.",
-          "Call 1122 if the baby still cannot cough or breathe after back blows and chest thrusts.",
+          "Call 1122 as soon as you recognize severe choking. Use speaker if alone with a phone.",
           "Every baby who has had chest thrusts should be seen in hospital.",
           "Get medical help even if the object comes out: part may remain, or the baby may have been hurt.",
           "If the baby coughs or cries after it clears, let them keep coughing and keep watching."
@@ -1317,51 +1881,87 @@
     "emergencySteps": [
       {
         "type": "question",
-        "text": "Can the baby cry or cough?",
+        "text": "Is the baby awake and responsive?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
         "yes": 1,
-        "no": 2
+        "no": 10
       },
       {
         "type": "question",
-        "text": "Let them cough. Did it clear?",
+        "text": "Can the baby cough forcefully or cry?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
+        "yes": 2,
+        "no": 3
+      },
+      {
+        "type": "question",
+        "text": "Stay with the baby and watch their breathing. Get medical advice once the choking clears. Are they coughing strongly, crying or breathing freely?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
         "yes": null,
-        "no": 2
-      },
-      {
-        "type": "instruction",
-        "text": "Shout for someone to call 1122."
-      },
-      {
-        "type": "instruction",
-        "text": "Baby face down on your arm, head low."
-      },
-      {
-        "type": "instruction",
-        "text": "Give 5 back blows between shoulder blades."
-      },
-      {
-        "type": "instruction",
-        "text": "Turn baby face up. Head lower than body."
-      },
-      {
-        "type": "instruction",
-        "text": "Two fingers on chest centre. Push 5 times."
-      },
-      {
-        "type": "question",
-        "text": "Did the object come out?",
-        "yes": null,
-        "no": 8
-      },
-      {
-        "type": "question",
-        "text": "Is the baby limp or unresponsive?",
-        "yes": 9,
         "no": 3
       },
       {
         "type": "instruction",
-        "text": "Lay baby flat. Start baby CPR now."
+        "text": "Send someone to call 1122. If alone with a phone, use speaker while you give care.",
+        "image": "/images/emergency/choking-infant-step-02.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Is the baby still responsive?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
+        "yes": 5,
+        "no": 10
+      },
+      {
+        "type": "instruction",
+        "text": "Support the head and neck. Hold the baby face down with the head low. Give up to 5 blows between the shoulder blades.",
+        "image": "/images/emergency/choking-infant-step-03.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can the baby breathe freely, cry or cough strongly now?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
+        "yes": 2,
+        "no": 7
+      },
+      {
+        "type": "question",
+        "text": "Is the baby still responsive?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
+        "yes": 8,
+        "no": 10
+      },
+      {
+        "type": "instruction",
+        "text": "Turn the baby face up, supporting the head and neck with the head lower than the chest. Give up to 5 chest thrusts using the heel of one hand on the lower half of the breastbone.",
+        "image": "",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "question",
+        "text": "Can the baby breathe freely, cry or cough strongly now?",
+        "image": "/images/emergency/choking-infant-step-01.webp",
+        "yes": 2,
+        "no": 4
+      },
+      {
+        "type": "instruction",
+        "text": "Place the unresponsive baby on a firm, flat surface. Shout for help. Call 1122 on speaker if possible.",
+        "image": "/images/emergency/choking-infant-step-06.webp",
+        "yes": null,
+        "no": null
+      },
+      {
+        "type": "instruction",
+        "text": "Start infant CPR with compressions and breaths. Remove an object before breaths only if visible. If alone without a phone, give about 2 minutes of CPR before leaving to call 1122. Continue CPR until normal breathing returns or help takes over.",
+        "image": "",
+        "yes": null,
+        "no": null
       }
     ],
     "sources": [

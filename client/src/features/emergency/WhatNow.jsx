@@ -71,7 +71,7 @@ function WhatNow() {
 
         <div className="what-now-heading">
           <h1>What now?</h1>
-          <p>Find additional help and support below.</p>
+          <p>Continue any ongoing first aid or safety measures. If you still need emergency help, call 1122 and follow the dispatcher’s instructions.</p>
         </div>
 
         {/* Other emergency numbers — available to everyone */}
