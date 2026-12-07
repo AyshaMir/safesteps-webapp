@@ -6,7 +6,7 @@ const guides = require('./guides.json');
 const learnCorrections = require('./learnSafetyCorrections.json');
 
 const disasterImages = { earthquake: 17, fire: 10, 'heavy-rainfall': 9, heatwave: 6 };
-const medicalImages = { 'severe-bleeding': 4, burns: 7, choking: 5, 'choking-baby': 4, fainting: 5 };
+const medicalImages = { 'severe-bleeding': 7, burns: 8, choking: 5, 'choking-baby': 4, fainting: 5 };
 const scopes = {
   disaster: disasterImages,
   medical: medicalImages,
@@ -88,7 +88,7 @@ function guidePlan(seed, live) {
     .filter(index => !isDeepStrictEqual(stepValues(steps[index]), stepValues(seed.emergencySteps[index])));
   if (changes.length > 0 || !Array.isArray(live.emergencySteps)) {
     updates.emergencySteps = seed.emergencySteps;
-    messages.push(`emergencySteps: replace array (${steps.length} → ${seed.emergencySteps.length}). Changed zero-based indices: ${changes.join(', ')}.`);
+    messages.push(`emergencySteps: replace array (${steps.length} -> ${seed.emergencySteps.length}). Changed zero-based indices: ${changes.join(', ')}.`);
   } else {
     messages.push('emergencySteps: already current.');
   }
@@ -201,7 +201,7 @@ async function run() {
   const Guide = require('../models/Guide');
   let session;
   try {
-    await mongoose.connect(uri, { autoCreate: false, autoIndex: false, serverSelectionTimeoutMS: 5000 });
+    await mongoose.connect(uri, { autoCreate: false, autoIndex: false, serverSelectionTimeoutMS: 15000 });
     console.log(`Database name: ${JSON.stringify(mongoose.connection.name)}.`);
     const collection = mongoose.connection.db.collection(Guide.collection.name);
     if (mode === '--preview') {
@@ -230,7 +230,7 @@ async function run() {
     } else if (mode === '--apply') {
       console.error('Transactional apply failed or its commit was not confirmed. Run preview again to check the database state.');
     } else {
-      console.error('Database preview failed. Check the connection and read permissions.');
+      console.error('Database preview failed:', error.name, error.message);
     }
     process.exitCode = 1;
   } finally {

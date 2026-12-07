@@ -1044,14 +1044,14 @@
       {
         "type": "question",
         "text": "Has the bleeding stopped?",
-        "image": "",
+        "image": "/images/emergency/bleeding-step-06.webp",
         "yes": 7,
         "no": 8
       },
       {
         "type": "instruction",
         "text": "Keep firm pressure around the embedded object until emergency help takes over. Leave it in place. For life-threatening limb bleeding, follow 1122 instructions.",
-        "image": "",
+        "image": "/images/emergency/bleeding-step-08.webp",
         "yes": null,
         "no": null
       },
@@ -1065,7 +1065,7 @@
       {
         "type": "instruction",
         "text": "If bleeding continues, keep firm pressure until help takes over. Press around any embedded object. Keep the original dressing in place and never loosen an applied tourniquet.",
-        "image": "",
+        "image": "/images/emergency/bleeding-step-04.webp",
         "yes": null,
         "no": null
       }
@@ -1251,7 +1251,7 @@
       {
         "type": "instruction",
         "text": "After cooling, lay cling film lengthwise over the burn. Keep it off the face and avoid wrapping it around a limb.",
-        "image": "",
+        "image": "/images/emergency/burn-step-05.webp",
         "yes": null,
         "no": null
       },
