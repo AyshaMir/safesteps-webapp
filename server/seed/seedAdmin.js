@@ -1,5 +1,6 @@
 // Creates the first admin from ADMIN_NAME / ADMIN_EMAIL / ADMIN_PASSWORD in .env.
-// If that email already has an account, it is promoted to admin instead.
+// If that email already has an account, it is only promoted when run with
+// --promote-existing, and its password is reset to ADMIN_PASSWORD.
 require('dotenv').config();
 const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
@@ -15,9 +16,20 @@ async function run() {
   const email = ADMIN_EMAIL.trim().toLowerCase();
   const existing = await User.findOne({ email });
   if (existing) {
+    // Anyone can sign up with any email, so an existing account may belong to
+    // someone else. Only promote it when asked, and give it ADMIN_PASSWORD so
+    // whoever signed up with that email cannot keep using their own password.
+    if (existing.role !== 'admin' && !process.argv.includes('--promote-existing')) {
+      throw new Error(
+        `${email} already has an account. Run again with --promote-existing only if you made that account yourself.`
+      );
+    }
     existing.role = 'admin';
+    existing.passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
+    // Also end any login made before this, so it cannot become an admin login
+    existing.tokenVersion = (existing.tokenVersion ?? 0) + 1;
     await existing.save();
-    console.log(`${email} is now an admin`);
+    console.log(`${email} is now an admin (password set to ADMIN_PASSWORD)`);
   } else {
     await User.create({
       name: ADMIN_NAME || 'Admin',

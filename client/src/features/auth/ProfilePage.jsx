@@ -144,6 +144,7 @@ export function DetailsForm() {
 }
 
 export function PasswordForm() {
+  const { replaceToken } = useAuth();
   const [form, setForm] = useState({ currentPassword: '', newPassword: '' });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
@@ -166,7 +167,8 @@ export function PasswordForm() {
     if (found) return;
     setStatus('saving');
     try {
-      await api('/users/me', { method: 'PUT', body: form });
+      const data = await api('/users/me', { method: 'PUT', body: form });
+      if (data?.token) replaceToken(data.token);
       setForm({ currentPassword: '', newPassword: '' });
       setStatus('saved');
     } catch (err) {

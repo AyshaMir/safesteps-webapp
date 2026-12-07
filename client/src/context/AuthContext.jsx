@@ -216,6 +216,12 @@ export function AuthProvider({ children }) {
     [startSession]
   );
 
+  // Swap in a new token for the same account (after a password change)
+  const replaceToken = useCallback((newToken) => {
+    tokenStore.set(newToken);
+    setToken(newToken);
+  }, []);
+
   const updateUser = useCallback((updatedUser) => {
     setUser(updatedUser);
 
@@ -235,6 +241,7 @@ export function AuthProvider({ children }) {
       signup,
       logout,
       setUser: updateUser,
+      replaceToken,
     }),
     [
       user,
@@ -246,6 +253,7 @@ export function AuthProvider({ children }) {
       signup,
       logout,
       updateUser,
+      replaceToken,
     ]
   );
 

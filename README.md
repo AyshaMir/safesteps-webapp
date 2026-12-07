@@ -15,6 +15,7 @@ cd server
 cp .env.example .env        # fill in MONGO_URI, JWT_SECRET, ADMIN_*
 npm install
 npm run seed:admin          # first admin account from ADMIN_* in .env
+                            # (if that email already signed up: npm run seed:admin -- --promote-existing)
 npm run seed:checklist      # kit checklist master list
 npm run dev
 

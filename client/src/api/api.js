@@ -215,6 +215,15 @@ export async function api(
 
   const data = await res.json().catch(() => ({}));
 
+  // Check again: the user may have logged out while the body was loading.
+  // Without this, their Prepare data would be cached again after logout.
+  if (tokenStore.get() !== token) {
+    throw new ApiError(
+      401,
+      'Your session has changed. Please try again.'
+    );
+  }
+
   if (!res.ok) {
     // Use cached data when the backend is unavailable
     if ([502, 503, 504].includes(res.status)) {
