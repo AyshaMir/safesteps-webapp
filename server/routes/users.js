@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
 const User = require('../models/User');
-const { requireAuth } = require('../middleware/auth');
+const { requireAuth, signToken } = require('../middleware/auth');
 const { checkFields, sendFieldErrors } = require('./validate');
 
 const router = express.Router();
@@ -29,8 +29,17 @@ router.put('/me', async (req, res) => {
   if (Object.keys(fields).length) return sendFieldErrors(res, fields);
 
   if (name !== undefined) user.name = name.trim();
-  if (newPassword !== undefined) user.passwordHash = await bcrypt.hash(newPassword, 10);
+  if (newPassword !== undefined) {
+    user.passwordHash = await bcrypt.hash(newPassword, 10);
+    // Log out every other device: tokens made before this change stop working
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+  }
   await user.save();
+
+  // This device gets a fresh token so it stays signed in
+  if (newPassword !== undefined) {
+    return res.json({ user: user.toPublic(), token: signToken(user) });
+  }
   res.json({ user: user.toPublic() });
 });
 

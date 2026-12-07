@@ -1,4 +1,7 @@
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Domain parts cannot contain dots, so the check runs in linear time even on
+// odd input like 'a@.....'. Emails over 254 characters are rejected first.
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+const MAX_EMAIL = 254;
 const MIN_PASSWORD = 8;
 
 // Returns { field: message } for each problem, or null when everything is fine.
@@ -8,8 +11,11 @@ function checkFields({ name, email, password }, required) {
     errors.name = 'Enter your name';
   }
   if (required.includes('email')) {
-    if (!String(email ?? '').trim()) errors.email = 'Enter your email';
-    else if (!EMAIL_RE.test(String(email).trim())) errors.email = 'Enter a valid email, like name@example.com';
+    const value = String(email ?? '').trim();
+    if (!value) errors.email = 'Enter your email';
+    else if (value.length > MAX_EMAIL || !EMAIL_RE.test(value)) {
+      errors.email = 'Enter a valid email, like name@example.com';
+    }
   }
   if (required.includes('password')) {
     if (!password) errors.password = 'Enter a password';

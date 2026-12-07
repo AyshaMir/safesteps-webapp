@@ -5,9 +5,9 @@ const TOKEN_TTL = '7d';
 
 function signToken(user) {
   return jwt.sign(
-    { id: user._id.toString(), role: user.role },
+    { id: user._id.toString(), role: user.role, tv: user.tokenVersion ?? 0 },
     process.env.JWT_SECRET,
-    { expiresIn: TOKEN_TTL }
+    { expiresIn: TOKEN_TTL, algorithm: 'HS256' }
   );
 }
 
@@ -23,7 +23,7 @@ async function requireAuth(req, res, next) {
 
   // Verify the login token separately
   try {
-    payload = jwt.verify(token, process.env.JWT_SECRET);
+    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
   } catch {
     return res.status(401).json({
       error: 'Your session has expired. Please sign in again'
@@ -32,9 +32,10 @@ async function requireAuth(req, res, next) {
 
   // Check the user's account in MongoDB
   try {
-    const user = await User.findById(payload.id).select('role');
+    const user = await User.findById(payload.id).select('role tokenVersion');
 
-    if (!user) {
+    // A token made before the last password change no longer counts
+    if (!user || (payload.tv ?? 0) !== (user.tokenVersion ?? 0)) {
       return res.status(401).json({ error: 'Please sign in' });
     }
 
