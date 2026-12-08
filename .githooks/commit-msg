@@ -1,5 +1,5 @@
 #!/bin/sh
-# Strips AI attribution lines from commit messages (see AGENTS.md).
+# Strips AI attribution lines from commit messages
 # Enable once per clone:  git config core.hooksPath .githooks
 msg="$1"
 tmp="$msg.tmp.$$"
