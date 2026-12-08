@@ -899,6 +899,9 @@ p {
   justify-content: flex-start;
   flex-shrink: 0;
 }
+.emergency-step-page .emergency-home-button {
+  margin-left: auto;
+}
 
 .progress-dots {
   position: absolute;

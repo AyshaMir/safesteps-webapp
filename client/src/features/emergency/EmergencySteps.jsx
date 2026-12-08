@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Call1122Bar from '../../components/Call1122Bar'
-import { ArrowLeft } from '@phosphor-icons/react'
+import { ArrowLeft, House } from '@phosphor-icons/react'
 import { getGuide } from '../learn/guidesApi'
 import StepIllustration from './StepIllustration'
 
@@ -118,6 +118,14 @@ function EmergencyFlow({ slug }) {
             Step {history.length + 1}
           </span>
         )}
+        <button
+          className="back-button emergency-home-button"
+          type="button"
+          aria-label="Go to home"
+          onClick={() => navigate('/', { replace: true })}
+        >
+          <House size={26} weight="bold" />
+        </button>
       </header>
 
       <main key={currentStep} className="step-content">
